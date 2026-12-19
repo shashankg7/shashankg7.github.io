@@ -68,10 +68,10 @@ During my PhD, I worked with Meta AI’s Modern Recommender Systems teams in Lon
 
     <canvas class="trajectory-canvas" aria-hidden="true"></canvas>
 
-    <article class="trajectory-card trajectory-study" style="--row: 2" data-milestone="uva" tabindex="0">
+    <article class="trajectory-card trajectory-study" style="--row: 1" data-milestone="uva" tabindex="0">
       <time>Apr 2021—Oct 2025</time><h3>University of Amsterdam</h3><p>PhD · Information Retrieval<br>Ranking & reinforcement learning</p>
     </article>
-    <article class="trajectory-card trajectory-study" style="--row: 6" data-milestone="iiit" tabindex="0">
+    <article class="trajectory-card trajectory-study" style="--row: 2" data-milestone="iiit" tabindex="0">
       <time>Jun 2015—Dec 2017</time><h3>IIIT Hyderabad</h3><p>MS by Research<br>Search & information extraction</p>
     </article>
   </div>
