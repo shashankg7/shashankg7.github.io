@@ -20,8 +20,8 @@
 
 /* Long text in a proportional face */
 .retro-demo .intro-copy p,
-.retro-demo .updates-section li,
-.retro-demo .archive-content li,
+.retro-demo .updates-section > ul > li,
+.retro-demo .archive-content > ul > li,
 .retro-demo.publications-page .post-content > p:not(.page-deck),
 .retro-demo.talks-page .post-content > p:not(.page-deck),
 .retro-demo .page-deck,
@@ -293,6 +293,7 @@
   font-size: .75rem;
   font-weight: 600;
   letter-spacing: .04em;
+  margin-right: -.3em;
   min-width: 4.75rem;
   padding-right: .75rem;
   text-indent: 0;
@@ -305,12 +306,6 @@
 
 .retro-demo .archive-content > ul > li {
   font-size: .95rem;
-  padding-left: 7.5rem;
-  text-indent: -7.5rem;
-}
-
-.retro-demo .archive-content .upd-month {
-  min-width: 7.5rem;
 }
 
 .retro-demo .updates-archive {
@@ -404,14 +399,13 @@
   font-size: .98rem;
   line-height: 1.65;
   margin: 0;
-  max-width: 56rem;
+  max-width: none;
   padding: 1.2rem 0;
   transform: none;
 }
 
-.retro-demo.publications-page .post-content > h3 + p,
-.retro-demo.publications-page .post-content > h4 + p,
-.retro-demo.publications-page .post-content > nav + h4 + p {
+.retro-demo.publications-page .post-content > h3 + p:not(.page-deck),
+.retro-demo.publications-page .post-content > h4 + p:not(.page-deck) {
   border-top: 0;
 }
 
@@ -473,13 +467,15 @@
     padding-top: 0;
   }
 
+  .retro-demo .updates-section > ul > li,
   .retro-demo .archive-content > ul > li {
     padding-left: 0;
     text-indent: 0;
   }
 
-  .retro-demo .archive-content .upd-month {
+  .retro-demo .upd-month {
     display: block;
+    margin-bottom: .15rem;
   }
 
   .retro-demo.talks-page .post-content {
