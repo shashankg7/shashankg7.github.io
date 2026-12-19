@@ -1,0 +1,488 @@
+/* Design refresh — calmer palette, one metaphor, readable body text.
+   Loaded last so it refines the retro workstation theme without rewriting it. */
+
+.retro-demo {
+  --sans: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --rule: rgba(23, 21, 28, .16);
+}
+
+/* Layout: one centered column for every section */
+.retro-demo #main-content {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* No hidden-until-scrolled content */
+.retro-demo .reveal-section {
+  opacity: 1;
+  transform: none;
+}
+
+/* Long text in a proportional face */
+.retro-demo .intro-copy p,
+.retro-demo .updates-section li,
+.retro-demo .archive-content li,
+.retro-demo.publications-page .post-content > p:not(.page-deck),
+.retro-demo.talks-page .post-content > p:not(.page-deck),
+.retro-demo .page-deck,
+.retro-demo:not(.home-page) .post-content > .page-deck {
+  font-family: var(--sans);
+}
+
+/* ---------- Hero ---------- */
+.retro-demo .hero h1 span {
+  text-shadow: 5px 5px 0 var(--violet-soft);
+}
+
+.retro-demo .hero-identity,
+.retro-demo .hero-profile {
+  align-self: start;
+}
+
+.retro-demo .hero-profile::before {
+  background: var(--ink);
+}
+
+.retro-demo .profile-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Research areas: a static row instead of an endless marquee */
+.retro-demo .research-track {
+  animation: none !important;
+  column-gap: 1.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 1.15rem 1.5rem;
+  row-gap: .5rem;
+  width: auto;
+}
+
+.retro-demo .research-track > :nth-child(n+10) {
+  display: none;
+}
+
+.retro-demo .research-track i {
+  color: var(--violet-soft);
+}
+
+/* ---------- About ---------- */
+.retro-demo .intro-section {
+  background: transparent;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+.retro-demo .intro-section::before {
+  display: none;
+}
+
+.retro-demo .intro-section > div:first-child {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.retro-demo .intro-section > div:first-child::before {
+  content: none;
+}
+
+.retro-demo .intro-section h2 {
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+  text-transform: uppercase;
+}
+
+.retro-demo .intro-copy {
+  max-width: 50rem;
+  padding: 3.6rem clamp(1.25rem, 3vw, 2.25rem) 1.9rem;
+}
+
+.retro-demo .intro-copy::before {
+  background: var(--violet);
+  color: var(--paper-bright);
+  content: 'Bio';
+}
+
+.retro-demo .intro-copy p {
+  font-size: 1.06rem;
+  line-height: 1.7;
+  max-width: 44rem;
+}
+
+.retro-demo .intro-copy > p:first-child {
+  font-size: 1.2rem;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+/* ---------- Experience: one chronological timeline ---------- */
+.retro-demo .timeline {
+  background: var(--paper-bright);
+  border: 3px solid var(--ink);
+  box-shadow: var(--hard-shadow);
+  list-style: none;
+  margin: 0;
+  max-width: 50rem;
+  padding: 3.6rem clamp(1.25rem, 3vw, 2.25rem) 1.5rem;
+  position: relative;
+}
+
+.retro-demo .timeline::before {
+  align-items: center;
+  background: var(--violet);
+  border-bottom: 3px solid var(--ink);
+  color: var(--paper-bright);
+  content: 'Industry & education';
+  display: flex;
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 700;
+  height: 2.25rem;
+  left: 0;
+  letter-spacing: .08em;
+  padding: 0 .75rem;
+  position: absolute;
+  right: 0;
+  text-transform: uppercase;
+  top: 0;
+}
+
+.retro-demo .timeline-item {
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: .25rem 1.5rem;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  margin: 0;
+  padding: 1.1rem 0;
+}
+
+.retro-demo .timeline-item:first-child {
+  border-top: 0;
+}
+
+.retro-demo .timeline-item time {
+  color: var(--violet);
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  padding-top: .3rem;
+  text-transform: uppercase;
+}
+
+.retro-demo .timeline-item h3 {
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.35;
+  margin: 0 0 .2rem;
+}
+
+.retro-demo .timeline-item h3 small {
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 400;
+}
+
+.retro-demo .timeline-item p {
+  color: var(--text-soft);
+  font-family: var(--sans);
+  font-size: .95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.retro-demo .timeline-tag {
+  border: 1.5px solid var(--violet);
+  color: var(--violet);
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1;
+  margin-left: .4rem;
+  padding: .25rem .4rem;
+  text-transform: uppercase;
+  vertical-align: .2rem;
+}
+
+.retro-demo .trajectory-heading {
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- Latest updates ---------- */
+.retro-demo .updates-section {
+  background: transparent;
+}
+
+.retro-demo .updates-heading {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: .9rem;
+  margin-bottom: 1rem;
+}
+
+.retro-demo .updates-heading p {
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0;
+}
+
+.retro-demo .updates-section > h2,
+.retro-demo .archive-content > h2 {
+  color: var(--ink);
+  font-family: 'Archivo Black', Impact, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: -.02em;
+  margin: 3.25rem 0 1rem;
+}
+
+.retro-demo .archive-content > h2 {
+  font-size: 1.35rem;
+  margin-top: 2.25rem;
+}
+
+.retro-demo .updates-section > h2::before,
+.retro-demo .archive-content > h2::before {
+  color: var(--coral);
+  content: '/ ';
+  font-family: var(--mono);
+  font-weight: 400;
+}
+
+.retro-demo .updates-section > ul {
+  max-width: 60rem;
+  padding: .35rem 1.5rem;
+}
+
+.retro-demo .updates-section > ul > li,
+.retro-demo .archive-content > ul > li {
+  border-color: var(--rule);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: .95rem 0 .95rem 4.75rem;
+  text-indent: -4.75rem;
+}
+
+.retro-demo .updates-section > ul > li:first-child {
+  border-top: 0;
+}
+
+.retro-demo .updates-section > ul > li::before,
+.retro-demo .archive-content > ul > li::before {
+  display: none;
+}
+
+.retro-demo .updates-section > ul > li:hover {
+  background: transparent;
+  transform: none;
+}
+
+.retro-demo .upd-month {
+  color: var(--muted);
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  min-width: 4.75rem;
+  padding-right: .75rem;
+  text-indent: 0;
+  text-transform: uppercase;
+}
+
+.retro-demo .archive-content > ul {
+  display: block;
+}
+
+.retro-demo .archive-content > ul > li {
+  font-size: .95rem;
+  padding-left: 7.5rem;
+  text-indent: -7.5rem;
+}
+
+.retro-demo .archive-content .upd-month {
+  min-width: 7.5rem;
+}
+
+.retro-demo .updates-archive {
+  max-width: 60rem;
+}
+
+.retro-demo .updates-archive summary,
+.retro-demo .updates-archive summary:hover,
+.retro-demo .updates-archive summary:focus-visible {
+  background: var(--paper-bright);
+}
+
+.retro-demo .updates-archive[open] summary {
+  border-bottom: 2px solid var(--ink);
+}
+
+/* ---------- Footer ---------- */
+.retro-demo .site-footer {
+  text-align: left;
+}
+
+.retro-demo .footer-name {
+  display: inline-block;
+}
+
+/* ---------- Inner pages ---------- */
+.retro-demo .post-header::before,
+.retro-demo.talks-page .post-header::before {
+  background: var(--violet);
+  content: '';
+}
+
+.retro-demo.contact-page .measure {
+  max-width: 72rem;
+}
+
+.retro-demo .page-deck,
+.retro-demo:not(.home-page) .post-content > .page-deck {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 44rem;
+}
+
+.retro-demo.contact-page form {
+  max-width: 44rem;
+}
+
+/* Shared entry type: title, authors, venue */
+.retro-demo .pub-title {
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -.005em;
+  line-height: 1.4;
+}
+
+.retro-demo .pub-tag {
+  border: 1.5px solid var(--violet);
+  color: var(--violet);
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1;
+  margin-left: .35rem;
+  padding: .25rem .4rem;
+  text-transform: uppercase;
+  vertical-align: .15rem;
+  white-space: nowrap;
+}
+
+/* Research: rows instead of a stack of heavy cards */
+.retro-demo.publications-page .post-content > h3 {
+  margin-bottom: .5rem;
+  position: static;
+}
+
+.retro-demo.publications-page .post-content > h3::after {
+  content: none;
+}
+
+.retro-demo.publications-page .post-content > p:not(.page-deck),
+.retro-demo.publications-page .post-content > p:not(.page-deck):hover {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  box-shadow: none;
+  color: var(--text-soft);
+  font-size: .98rem;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 56rem;
+  padding: 1.2rem 0;
+  transform: none;
+}
+
+.retro-demo.publications-page .post-content > h3 + p,
+.retro-demo.publications-page .post-content > h4 + p,
+.retro-demo.publications-page .post-content > nav + h4 + p {
+  border-top: 0;
+}
+
+.retro-demo.publications-page .post-content > p:not(.page-deck)::before {
+  content: none;
+}
+
+.retro-demo.publications-page .post-content > p b {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--violet-soft);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.retro-demo.publications-page #main-content::before,
+.retro-demo.talks-page #main-content::before {
+  display: none;
+}
+
+/* Talks: lighter cards, title first, venue as a label */
+.retro-demo.talks-page .post-content > p:not(.page-deck),
+.retro-demo.talks-page .post-content > p:not(.page-deck):hover {
+  background: var(--paper-bright);
+  border: 2px solid var(--ink);
+  box-shadow: var(--small-shadow);
+  color: var(--text-soft);
+  font-size: .98rem;
+  line-height: 1.6;
+  min-height: 0;
+  padding: 1.35rem 1.4rem;
+  transform: none;
+}
+
+.retro-demo.talks-page .post-content > p:not(.page-deck)::before,
+.retro-demo.talks-page .post-content > p:not(.page-deck)::after {
+  content: none;
+  display: none;
+}
+
+.retro-demo.talks-page .post-content > p b {
+  color: var(--violet);
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  margin-top: .45rem;
+  text-transform: uppercase;
+}
+
+@media (max-width: 42rem) {
+  .retro-demo .timeline-item {
+    grid-template-columns: 1fr;
+  }
+
+  .retro-demo .timeline-item time {
+    padding-top: 0;
+  }
+
+  .retro-demo .archive-content > ul > li {
+    padding-left: 0;
+    text-indent: 0;
+  }
+
+  .retro-demo .archive-content .upd-month {
+    display: block;
+  }
+
+  .retro-demo.talks-page .post-content {
+    grid-template-columns: 1fr;
+  }
+}
