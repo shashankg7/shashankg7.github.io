@@ -43,16 +43,38 @@ During my PhD, I worked with Meta AI’s Modern Recommender Systems teams in Lon
   <div class="trajectory-heading">
     <h2 id="trajectory-title">Experience</h2>
   </div>
-  <ol class="timeline">
-    <li class="timeline-item"><time>Apr 2026—Now</time><div><h3>Microsoft AI</h3><p>Senior Applied Scientist · Ads, Bengaluru</p></div></li>
-    <li class="timeline-item"><time>Aug—Dec 2024</time><div><h3>Meta AI, New York</h3><p>Research Scientist Intern · RL for diffusion models</p></div></li>
-    <li class="timeline-item"><time>Aug—Dec 2023</time><div><h3>Meta AI, London</h3><p>Research Scientist Intern · Two-stage recommendation</p></div></li>
-    <li class="timeline-item is-education"><time>Apr 2021—Oct 2025</time><div><h3>University of Amsterdam <span class="timeline-tag">Education</span></h3><p>PhD, Information Retrieval · Ranking & reinforcement learning</p></div></li>
-    <li class="timeline-item"><time>Jul 2018—Jan 2021</time><div><h3>Flipkart</h3><p>Data Scientist · Search ranking & query understanding</p></div></li>
-    <li class="timeline-item"><time>Jan—May 2018</time><div><h3>Conduent Labs <small>(formerly Xerox Research)</small></h3><p>Research Intern · Fake-news detection</p></div></li>
-    <li class="timeline-item"><time>May—Jul 2017</time><div><h3>TCS Research <small>(TRDDC)</small></h3><p>Research Intern · Adverse-drug reaction extraction</p></div></li>
-    <li class="timeline-item is-education"><time>Jun 2015—Dec 2017</time><div><h3>IIIT Hyderabad <span class="timeline-tag">Education</span></h3><p>MS by Research · Search & information extraction</p></div></li>
-  </ol>
+  <div class="trajectory-map">
+    <div class="trajectory-label trajectory-label-work">Industry & research</div>
+    <div class="trajectory-label trajectory-label-study">Education</div>
+
+    <article class="trajectory-card trajectory-work" style="--row: 1" data-milestone="msft" tabindex="0">
+      <time>Apr 2026—Now</time><h3>Microsoft AI</h3><p>Senior Applied Scientist<br>Ads · Bengaluru</p>
+    </article>
+    <article class="trajectory-card trajectory-work" style="--row: 2" data-milestone="meta-ny" tabindex="0">
+      <time>Aug—Dec 2024</time><h3>Meta AI · New York</h3><p>Research Scientist Intern<br>RL for diffusion models</p>
+    </article>
+    <article class="trajectory-card trajectory-work" style="--row: 3" data-milestone="meta-lon" tabindex="0">
+      <time>Aug—Dec 2023</time><h3>Meta AI · London</h3><p>Research Scientist Intern<br>Two-stage recommendation</p>
+    </article>
+    <article class="trajectory-card trajectory-work" style="--row: 4" data-milestone="flipkart" tabindex="0">
+      <time>Jul 2018—Jan 2021</time><h3>Flipkart</h3><p>Data Scientist<br>Search ranking & query understanding</p>
+    </article>
+    <article class="trajectory-card trajectory-work" style="--row: 5" data-milestone="xerox" tabindex="0">
+      <time>Jan—May 2018</time><h3>Conduent Labs <small>(erstwhile Xerox Research)</small></h3><p>Research Intern<br>Fake-news detection</p>
+    </article>
+    <article class="trajectory-card trajectory-work" style="--row: 6" data-milestone="trddc" tabindex="0">
+      <time>May—Jul 2017</time><h3>Tata Research Design and Development Center <small>(TRDDC)</small></h3><p>Research Intern<br>Adverse-drug reaction extraction</p>
+    </article>
+
+    <canvas class="trajectory-canvas" aria-hidden="true"></canvas>
+
+    <article class="trajectory-card trajectory-study" style="--row: 2" data-milestone="uva" tabindex="0">
+      <time>Apr 2021—Oct 2025</time><h3>University of Amsterdam</h3><p>PhD · Information Retrieval<br>Ranking & reinforcement learning</p>
+    </article>
+    <article class="trajectory-card trajectory-study" style="--row: 6" data-milestone="iiit" tabindex="0">
+      <time>Jun 2015—Dec 2017</time><h3>IIIT Hyderabad</h3><p>MS by Research<br>Search & information extraction</p>
+    </article>
+  </div>
 </section>
 
 <section class="updates-section reveal-section" aria-labelledby="updates-title" markdown="1">
