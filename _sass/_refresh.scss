@@ -378,3 +378,40 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Skills page: a landscape and a vertical video side by side */
+.retro-demo .skill-demos {
+  align-items: start;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr 13rem;
+  margin: 1.5rem 0;
+}
+
+.retro-demo .skill-demos figure {
+  margin: 0;
+}
+
+.retro-demo .skill-demos video {
+  border: 2px solid var(--ink);
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.retro-demo .skill-demos figcaption {
+  font-family: var(--sans);
+  font-size: .85rem;
+  line-height: 1.4;
+  margin-top: .5rem;
+}
+
+@media (max-width: 42rem) {
+  .retro-demo .skill-demos {
+    grid-template-columns: 1fr;
+  }
+
+  .retro-demo .skill-demos .tall {
+    max-width: 15rem;
+  }
+}
