@@ -85,7 +85,6 @@ During my PhD, I worked with Meta AI’s Modern Recommender Systems teams in Lon
 
 ## 2026
 
-* <span class="upd-month">Dec</span> Released the [Claude skills]({{ '/skills/' | relative_url }}) I use to turn papers into videos, reels and interactive 3D slides.
 * <span class="upd-month">Nov</span> New preprint on [sample-efficient online A/B testing](https://drive.google.com/file/d/1eJ2ryVAgUjBu9RtdL2onQlON2V4DEZfM/view?usp=sharing) ([interactive slides]({{ '/slides/var-opt-ab/' | relative_url }}), [explainer video]({{ '/videos/var-opt-ab-explainer.mp4' | relative_url }}), [1 min reel]({{ '/videos/var-opt-ab-reel.mp4' | relative_url }})).
 * <span class="upd-month">Jul</span> Invited to give a talk at Nykaa on reinforcement learning for search and recommendation. [Slides](https://docs.google.com/presentation/d/1_kA6kpCPpwe9Egr5Ai0CpCijx4SlQCKc9lu9BxkIwow/edit?usp=sharing).
 * <span class="upd-month">Jun</span> Our SIGIR 2026 paper on off-policy evaluation was featured in [Microsoft Research’s newsletter](https://www.linkedin.com/pulse/microsoft-build-plus-agentic-evaluation-repositories-gam7e/).
