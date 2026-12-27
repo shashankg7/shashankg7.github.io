@@ -5,8 +5,13 @@
 .research-heading h2 { margin: .4rem 0 0; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.1; letter-spacing: -.045em; }
 .research-heading h2 span { color: #5938ff; padding-left: .3em; }
 .research-heading > p { font-size: .87rem; margin: 0; }
-.research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
-.research-card { min-width: 0; }
+.research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.6rem; }
+@media (min-width: 80rem) {
+  .home-page .research-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.research-card--deploy .research-preview { background: #9fe6ff; }
+.research-card .research-links { margin-top: auto; }
+.research-card { min-width: 0; display: flex; flex-direction: column; }
 .research-preview { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 0; overflow: hidden; color: #18171c; background: #dcd2ff; cursor: pointer; aspect-ratio: 18/11; }
 .research-card--diffusion .research-preview { background: #d6ff45; }
 .research-card--safety .research-preview { background: #ff5035; }

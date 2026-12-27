@@ -324,7 +324,8 @@
   background: rgba(255, 253, 247, .88);
   border: 3px solid var(--ink);
   box-shadow: var(--hard-shadow);
-  gap: 0 clamp(1.25rem, 3vw, 3rem);
+  gap: 1rem clamp(1.25rem, 3vw, 3rem);
+  grid-template-rows: repeat(6, auto);
   padding: 4.3rem 1.25rem 1.25rem;
 }
 
@@ -352,9 +353,9 @@
 }
 
 .retro-demo .trajectory-card {
+  align-self: stretch;
   --card-shift-x: 0px;
-  --card-shift-y: 0px;
-  --card-rotate: 0deg;
+  overflow-wrap: anywhere;
   background: var(--paper-bright);
   border: 2px solid var(--ink);
   border-radius: 0;
@@ -362,7 +363,7 @@
   max-width: none;
   padding: .85rem .95rem;
   width: calc(100% - 3.5rem);
-  transform: translate(var(--card-shift-x), var(--card-shift-y)) rotate(var(--card-rotate));
+  transform: translateX(var(--card-shift-x));
   transform-origin: left center;
   transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
@@ -374,7 +375,7 @@
   background: var(--acid);
   border-color: var(--ink);
   box-shadow: 1px 1px 0 var(--ink);
-  transform: translate(calc(var(--card-shift-x) + 2px), calc(var(--card-shift-y) + 2px)) rotate(var(--card-rotate));
+  transform: translateX(var(--card-shift-x));
 }
 
 .retro-demo .trajectory-card h3 {
@@ -751,7 +752,7 @@
   }
 
   .retro-demo .trajectory-map {
-    gap: 0 .75rem;
+    column-gap: .75rem;
     padding-left: .45rem;
     padding-right: .45rem;
   }
@@ -766,6 +767,7 @@
 
   .retro-demo .trajectory-card {
     width: calc(100% - 1.5rem);
+    padding: .75rem .4rem;
   }
 
   .retro-demo.publications-page .post-content > p:not(.page-deck),

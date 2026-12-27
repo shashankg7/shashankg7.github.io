@@ -1,14 +1,14 @@
 <section class="selected-research" aria-labelledby="selected-research-title">
   <div class="research-heading"><h2 id="selected-research-title">Selected research</h2>{% if page.url == '/' %}<a href="/publications/#publications">All publications ↗</a>{% else %}<a href="#publications">Search publications ↓</a>{% endif %}</div>
   <div class="research-grid">
-    <article class="research-card research-card--variance">
-      <button class="research-preview" type="button" aria-label="Play preview: additive control variates" aria-pressed="false">
-        <svg viewBox="0 0 360 220" aria-hidden="true"><path class="diagram-grid" d="M35 45H330M35 90H330M35 135H330M35 180H330"/><path class="variance-noisy" d="M35 130 60 55 85 165 110 80 135 145 160 50 185 155 210 75 235 160 260 55 285 145 325 80"/><path class="variance-smooth" d="M35 126Q90 100 145 118T250 110T325 105"/><circle cx="285" cy="110" r="15"/><text x="43" y="32">SAME SIGNAL.</text><text x="43" y="207">LESS NOISE.</text></svg>
-        <video muted loop playsinline preload="none" aria-hidden="true" data-src="{{ '/videos/acv-explainer.mp4' | relative_url }}"></video><span class="preview-cue">▶ Preview the idea</span>
+    <article class="research-card research-card--deploy">
+      <button class="research-preview" type="button" aria-label="Play preview: safe deployment" aria-pressed="false">
+        <svg viewBox="0 0 360 220" aria-hidden="true"><path d="M40 65h100M40 108h70M40 151h43M174 64l64-19 64 19v36q0 49-64 78-64-29-64-78Z"/><path class="variance-smooth" d="m210 106 20 20 37-42"/><circle cx="140" cy="65" r="8"/><circle cx="110" cy="108" r="8"/><circle cx="83" cy="151" r="8"/><text x="35" y="32">WHO GETS SEEN?</text><text x="35" y="207">CHECK THE RISK.</text></svg>
+        <video muted loop playsinline preload="none" aria-hidden="true" data-src="{{ '/videos/safe-deploy-explainer.mp4' | relative_url }}"></video><span class="preview-cue">▶ Preview the idea</span>
       </button>
-      <p class="research-meta">01 / OFF-POLICY EVALUATION · SIGIR 2026</p>
-      <h3>Additive control variates</h3><p>Can we compare two policies more precisely using the same logged data?</p>
-      <div class="research-links"><a href="https://drive.google.com/file/d/1lIduaeJ728N0VVrTSuFu_T2rMuZ-F0F-/view?usp=sharing">Read paper ↗</a><a href="{{ '/videos/acv-explainer.mp4' | relative_url }}">Watch video ↗</a></div>
+      <p class="research-meta">01 / LEARNING TO RANK · SIGIR 2023</p>
+      <h3>Safe deployment</h3><p>Can we spot risky changes in which results people see before deploying a new ranking?</p>
+      <div class="research-links"><a href="https://drive.google.com/file/d/1GL285QRF44r-G4la0OaIl6IZs73w5aop/view">Read paper ↗</a><a href="{{ '/videos/safe-deploy-explainer.mp4' | relative_url }}">Watch video ↗</a></div>
     </article>
     <article class="research-card research-card--diffusion">
       <button class="research-preview" type="button" aria-label="Play preview: diffusion fine-tuning" aria-pressed="false">
@@ -27,6 +27,15 @@
       <p class="research-meta">03 / LEARNING TO RANK · CIKM 2024</p>
       <h3>Better rankings. Safer steps.</h3><p>How far should a new ranking move from the one that collected the clicks?</p>
       <div class="research-links"><a href="https://drive.google.com/file/d/1WPGxFq07Qkj6sNEXpCOt_pAD6Hih6sBI/view?usp=sharing">Read paper ↗</a><a href="{{ '/videos/safe-cltr-explainer.mp4' | relative_url }}">Watch video ↗</a></div>
+    </article>
+    <article class="research-card research-card--variance">
+      <button class="research-preview" type="button" aria-label="Play preview: optimal baseline corrections" aria-pressed="false">
+        <svg viewBox="0 0 360 220" aria-hidden="true"><path class="diagram-grid" d="M35 45H330M35 90H330M35 135H330M35 180H330"/><path class="variance-noisy" d="M35 130 60 55 85 165 110 80 135 145 160 50 185 155 210 75 235 160 260 55 285 145 325 80"/><path class="variance-smooth" d="M35 126Q90 100 145 118T250 110T325 105"/><circle cx="285" cy="110" r="15"/><text x="43" y="32">SAME SIGNAL.</text><text x="43" y="207">LESS NOISE.</text></svg>
+        <video muted loop playsinline preload="none" aria-hidden="true" data-src="{{ '/videos/baseline-corr-explainer.mp4' | relative_url }}"></video><span class="preview-cue">▶ Preview the idea</span>
+      </button>
+      <p class="research-meta">04 / BANDITS · RecSys 2024</p>
+      <h3>Optimal baseline corrections</h3><p>Can subtracting a baseline make reward estimates less noisy without changing their average?</p>
+      <div class="research-links"><a href="https://drive.google.com/file/d/16hyfO1Fw9i5HWGlUpLgO3rhh1j3lN8xV/view">Read paper ↗</a><a href="{{ '/videos/baseline-corr-explainer.mp4' | relative_url }}">Watch video ↗</a></div>
     </article>
   </div>
   <p class="research-footnote">Hover or tap a diagram for a muted video preview. Full videos open with playback controls.</p>

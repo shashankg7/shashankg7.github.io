@@ -25,7 +25,7 @@ permalink: /
   <div class="intro-copy" markdown="1">
 At Microsoft AI, I work on machine learning for ads. One question behind my research: did you click a result because it was the best match, or because it came first?
 
-I completed my PhD at the [Information Retrieval Lab](http://irlab.science.uva.nl) at the University of Amsterdam, supervised by [Prof. Maarten de Rijke](https://staff.fnwi.uva.nl/m.derijke/) and [Prof. Harrie Oosterhuis](https://harrieo.github.io/). My thesis focused on off-policy evaluation and learning for ranking and recommendation systems.
+I completed my PhD at the University of Amsterdam’s [Information Retrieval Lab](http://irlab.science.uva.nl), where [Prof. Maarten de Rijke](https://staff.fnwi.uva.nl/m.derijke/) and [Prof. Harrie Oosterhuis](https://harrieo.github.io/) supervised my thesis, [Safe, Efficient, and Robust Reinforcement Learning for Ranking and Diffusion Models](https://dare.uva.nl/search?identifier=669b7ddf-8c57-44c1-917d-9160ae14c04e).
 
 During my PhD, I worked with Meta AI’s Modern Recommender Systems teams in London and New York on [two-stage recommendation](https://arxiv.org/abs/2506.20854) and [reinforcement learning for text-to-image diffusion models](https://arxiv.org/abs/2503.00897). Before that, I built search-ranking and query-understanding systems at Flipkart.
   </div>

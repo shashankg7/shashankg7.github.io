@@ -32,7 +32,11 @@
       card.addEventListener('pointerdown', event => {
         if (event.button !== 0 || drag) return;
         card.setPointerCapture(event.pointerId);
-        drag = {id:event.pointerId, y:event.clientY};
+        // Hold both the position and tilt exactly where the item was grabbed.
+        const demo = feed.closest('.feed-demo');
+        const motion = [...demo.getAnimations(), ...feed.parentElement.getAnimations()];
+        motion.forEach(animation => animation.pause());
+        drag = {id:event.pointerId, y:event.clientY, motion};
       });
       card.addEventListener('pointermove', event => {
         if (!drag || drag.id !== event.pointerId) return;
@@ -43,32 +47,59 @@
       card.addEventListener('pointerup', event => {
         if (!drag || drag.id !== event.pointerId) return;
         const distance = event.clientY - drag.y;
-        const step = feed.children[1].offsetTop - feed.children[0].offsetTop;
         const target = Math.abs(distance) < 6 ? (index() + cards.length - 1) % cards.length :
-          Math.max(0, Math.min(cards.length - 1, index() + Math.round(distance / step)));
+          Array.from(feed.children).reduce((rank, item, i) => {
+            if (item === card) return rank;
+            const box = item.getBoundingClientRect();
+            if (i > index() && event.clientY >= box.top) return i;
+            if (i < index() && event.clientY <= box.bottom) return Math.min(rank, i);
+            return rank;
+          }, index());
+        drag.motion.forEach(animation => animation.play());
         drag = null;
         card.classList.remove('dragging');
         reorder(card, target);
       });
       card.addEventListener('lostpointercapture', event => {
-        if (drag && drag.id === event.pointerId) drag = null;
+        if (drag && drag.id === event.pointerId) {
+          drag.motion.forEach(animation => animation.play());
+          drag = null;
+        }
         card.classList.remove('dragging');
       });
     });
   }
 
   if (hero && finePointer && !still) {
+    const demo = hero.querySelector('.feed-demo');
     hero.addEventListener('pointermove', function (event) {
+      if (event.buttons) return;
       var bounds = hero.getBoundingClientRect();
       hero.style.setProperty('--pointer-x', (event.clientX - bounds.left) + 'px');
       hero.style.setProperty('--pointer-y', (event.clientY - bounds.top) + 'px');
       hero.style.setProperty('--dx', ((event.clientX - bounds.left) / bounds.width - .5) * 22 + 'px');
       hero.style.setProperty('--dy', ((event.clientY - bounds.top) / bounds.height - .5) * 22 + 'px');
+      // Track the stationary hero, not the moving window, to avoid feedback.
+      const stacked = window.innerWidth <= 928;
+      const px = (event.clientX - bounds.left) / bounds.width;
+      const py = (event.clientY - bounds.top) / bounds.height;
+      const x = stacked ? px * 2 - 1 : Math.tanh((px - .7) * 3.5);
+      const y = Math.tanh((py - (stacked ? .72 : .5)) * 3);
+      const range = stacked ? Math.min(48, (bounds.width - demo.offsetWidth) / 2) : Math.min(105, bounds.width * .082);
+      demo.style.setProperty('--feed-x', x * range + 'px');
+      demo.style.setProperty('--feed-y', y * (stacked ? 32 : 82) + 'px');
+      demo.style.setProperty('--feed-motion',
+        'rotateX(' + -y * 9 + 'deg) rotateY(' + x * 11 + 'deg) rotateZ(' + x * 4 + 'deg)');
     });
 
     hero.addEventListener('pointerleave', function () {
       hero.style.removeProperty('--pointer-x');
       hero.style.removeProperty('--pointer-y');
+      hero.style.removeProperty('--dx');
+      hero.style.removeProperty('--dy');
+      demo.style.removeProperty('--feed-motion');
+      demo.style.removeProperty('--feed-x');
+      demo.style.removeProperty('--feed-y');
     });
   }
 
@@ -145,7 +176,7 @@
     }
 
     function milestonePoints(selector, baseX, time, compact) {
-      return Array.prototype.map.call(trajectory.querySelectorAll(selector), function (card, index) {
+      var points = Array.prototype.map.call(trajectory.querySelectorAll(selector), function (card, index) {
         // Use layout coordinates so a card's sway cannot feed back into itself.
         var cardLeft = card.offsetLeft;
         var cardTop = card.offsetTop;
@@ -166,18 +197,21 @@
           point.x += clamp((threadPointer.x - baseX) * .16, -56, 56) * influence;
         }
 
-        var moving = finePointer && !reduceThreadMotion;
-        var limit = window.innerWidth <= 672 ? 3 : 8;
-        var shiftX = moving ? clamp((point.x - baseX) * .3, -limit, limit) : 0;
-        var shiftY = moving ? Math.sin(time / 1900 + index * 1.7) * 1.2 : 0;
-        card.style.setProperty('--card-shift-x', shiftX.toFixed(2) + 'px');
-        card.style.setProperty('--card-shift-y', shiftY.toFixed(2) + 'px');
-        card.style.setProperty('--card-rotate', (shiftX * .04).toFixed(3) + 'deg');
-        var hoverShift = card.matches(':hover, :focus-visible') ? 2 : 0;
-        point.anchorX += shiftX + hoverShift;
-        point.y += shiftY + hoverShift;
         return point;
       });
+
+      // The education cards share one offset while their thread bends independently.
+      var studyOffset = selector === '.trajectory-study' && points.length
+        ? points.reduce(function (sum, point) { return sum + point.x - baseX; }, 0) / points.length
+        : null;
+      var limit = window.innerWidth <= 672 ? 3 : 8;
+      points.forEach(function (point) {
+        var offset = studyOffset === null ? point.x - baseX : studyOffset;
+        var shift = finePointer && !reduceThreadMotion ? clamp(offset * .3, -limit, limit) : 0;
+        point.card.style.setProperty('--card-shift-x', shift.toFixed(2) + 'px');
+        point.anchorX += shift;
+      });
+      return points;
     }
 
     function strokeThread(points, color) {

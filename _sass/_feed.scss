@@ -22,7 +22,8 @@
   background: var(--violet-soft);
   border: 3px solid;
   box-shadow: 7px 7px var(--ink);
-  transform: rotate(3deg);
+  transform: perspective(900px) var(--feed-motion, rotateX(0deg) rotateY(0deg) rotateZ(0deg)) rotate(3deg);
+  transition: transform .32s ease-out;
 }
 .feed-bar {
   background: var(--violet);
@@ -66,6 +67,10 @@
 .feed-status { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden; }
 .retro-demo .hero-actions a:active { transform: translate(4px,4px); box-shadow: none; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .feed-demo {
+    transform: translate(var(--feed-x, 0px), var(--feed-y, 0px));
+    transition: transform .38s cubic-bezier(.18,.88,.32,1.13);
+  }
   .feed-item:not(.dragging):hover { transform: translateX(-5px) rotate(-2deg); }
   .hero h1 span::after { animation: ink-in .5s .45s both; }
 }
@@ -79,5 +84,6 @@
 }
 @media (prefers-reduced-motion:reduce) {
   .retro-demo .hero::after { display:none; }
-  .feed-item, .retro-demo .intro-copy a::after { transition: none; }
+  .feed-window { transform: rotate(3deg); }
+  .feed-window, .feed-item, .retro-demo .intro-copy a::after { transition: none; }
 }
