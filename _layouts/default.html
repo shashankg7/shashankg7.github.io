@@ -15,7 +15,7 @@
   </div>
   <script src="{{ '/js/site.js' | prepend: site.baseurl }}" defer></script>
   {% if page.url == '/' or page.url == '/publications/' %}
-  <script src="{{ '/js/research.js' | prepend: site.baseurl }}" defer></script>
+  <script src="{{ '/js/research.js' | prepend: site.baseurl }}?v={{ site.time | date: '%s' }}" defer></script>
   {% endif %}
 </body>
 </html>

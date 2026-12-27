@@ -38,7 +38,7 @@
 .research-preview .safety-route { stroke-dasharray: 5 7; stroke-width: 2; }
 .research-preview .safety-star { fill: #d6ff45; }
 .research-preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #18171c; opacity: 0; transition: opacity .2s; pointer-events: none; }
-.research-preview.is-playing video { opacity: 1; }
+.research-preview.is-playing video { opacity: 1; transition: none; }
 .preview-cue { position: absolute; bottom: .55rem; right: .6rem; padding: .25rem .45rem; background: #f7f3e8; font: .62rem monospace; }
 .research-preview:focus-visible { outline: 3px solid #5938ff; outline-offset: 5px; }
 .research-meta { font-size: .59rem; letter-spacing: .035em; margin: 1rem 0 .5rem; }

@@ -1,15 +1,34 @@
 (() => {
   'use strict';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const canPreload = window.matchMedia('(any-hover: hover)').matches &&
+    !reducedMotion.matches && !navigator.connection?.saveData;
+  const loadPreview = (video) => {
+    if (video.hasAttribute('src')) return;
+    video.preload = 'auto';
+    video.src = video.dataset.preview;
+  };
+  const nearby = canPreload && 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          if (!reducedMotion.matches) loadPreview(entry.target);
+        }
+      }, { rootMargin: '800px 0px' })
+    : null;
+
   document.querySelectorAll('.research-preview').forEach((link) => {
     const video = link.querySelector('video');
+    if (nearby) nearby.observe(video);
+    else if (canPreload) loadPreview(video);
     const stop = () => {
       video.pause();
       link.classList.remove('is-playing');
     };
     link.addEventListener('pointerenter', (event) => {
       if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
-      if (!video.src) video.src = link.href;
+      loadPreview(video);
       video.play().then(() => {
         if (!video.paused) link.classList.add('is-playing');
       }).catch(() => { /* The illustration still links to the full video. */ });
