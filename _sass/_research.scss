@@ -15,6 +15,7 @@
 .research-preview { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 0; overflow: hidden; color: #18171c; background: #dcd2ff; cursor: pointer; aspect-ratio: 18/11; }
 .research-card--diffusion .research-preview { background: #d6ff45; }
 .research-card--safety .research-preview { background: #ff5035; }
+.retro-demo a.research-preview { color: var(--ink); text-decoration: none; }
 .research-preview svg { width: 100%; height: 100%; display: block; }
 .research-preview svg text { font: bold 11px monospace; letter-spacing: 2px; fill: #18171c; }
 .research-preview svg path { fill: none; stroke: #18171c; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }

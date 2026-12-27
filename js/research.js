@@ -1,38 +1,25 @@
 (() => {
   'use strict';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.research-preview').forEach((button) => {
-    const video = button.querySelector('video');
-    let pinned = false;
-    let requested = false;
+  document.querySelectorAll('.research-preview').forEach((link) => {
+    const video = link.querySelector('video');
     const stop = () => {
-      requested = false;
       video.pause();
-      button.classList.remove('is-playing');
-      button.setAttribute('aria-pressed', 'false');
+      link.classList.remove('is-playing');
     };
-    const play = () => {
-      requested = true;
-      if (!video.src) video.src = video.dataset.src;
+    link.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+      if (!video.src) video.src = link.href;
       video.play().then(() => {
-        if (!requested) { video.pause(); return; }
-        button.classList.add('is-playing');
-        button.setAttribute('aria-pressed', 'true');
-      }).catch(stop);
-    };
-    button.addEventListener('pointerenter', (event) => {
-      if (event.pointerType === 'mouse' && !reducedMotion.matches) play();
+        if (!video.paused) link.classList.add('is-playing');
+      }).catch(() => { /* The illustration still links to the full video. */ });
     });
-    button.addEventListener('pointerleave', () => { if (!pinned) stop(); });
-    button.addEventListener('click', () => {
-      pinned = !pinned;
-      if (pinned) play(); else stop();
-    });
-    button.addEventListener('blur', () => { pinned = false; stop(); });
+    link.addEventListener('pointerleave', stop);
+    link.addEventListener('click', stop);
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { pinned = false; stop(); }
+      if (document.hidden) stop();
     });
-    reducedMotion.addEventListener('change', () => { pinned = false; stop(); });
+    reducedMotion.addEventListener('change', stop);
   });
 
   const controls = document.querySelector('[data-publication-controls]');
