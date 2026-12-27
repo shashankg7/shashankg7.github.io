@@ -198,12 +198,13 @@
       threadContext.shadowBlur = 0;
     }
 
-    function drawTrack(points, color, startX) {
+    function drawTrack(points, color, startX, endY) {
+      var trackEnd = endY === undefined ? threadHeight : Math.min(endY, threadHeight);
       var pathPoints = [{ x: startX, y: 0 }].concat(points.map(function (point) {
         return { x: point.x, y: point.y };
-      })).concat([{ x: startX, y: threadHeight }]);
+      })).concat([{ x: startX, y: trackEnd }]);
 
-      if (threadPointer.strength > .001 && threadPointer.y > 0 && threadPointer.y < threadHeight) {
+      if (threadPointer.strength > .001 && threadPointer.y > 0 && threadPointer.y < trackEnd) {
         pathPoints.push({
           x: startX + clamp((threadPointer.x - startX) * .14, -68, 68) * threadPointer.strength,
           y: threadPointer.y
@@ -212,6 +213,13 @@
       }
 
       strokeThread(pathPoints, color);
+
+      if (trackEnd < threadHeight) {
+        threadContext.beginPath();
+        threadContext.arc(startX, trackEnd, 3, 0, Math.PI * 2);
+        threadContext.fillStyle = color;
+        threadContext.fill();
+      }
 
       points.forEach(function (point) {
         var active = point.key === activeMilestone;
@@ -265,7 +273,9 @@
       var workPoints = milestonePoints('.trajectory-work', workX, time, compact);
       var studyPoints = milestonePoints('.trajectory-study', studyX, time + 700, compact);
       drawTrack(workPoints, 'rgba(98, 70, 234, 1)', workX);
-      drawTrack(studyPoints, 'rgba(255, 107, 74, 1)', studyX);
+      var studyEnd = studyPoints.length ?
+        Math.max.apply(null, studyPoints.map(function (point) { return point.y; })) + 72 : undefined;
+      drawTrack(studyPoints, 'rgba(255, 107, 74, 1)', studyX, studyEnd);
       if (!reduceThreadMotion) window.requestAnimationFrame(drawThreads);
     }
 
@@ -331,19 +341,4 @@
     });
   }
 
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('has-reveal');
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: .08 });
-
-    document.querySelectorAll('.reveal-section').forEach(function (section) {
-      observer.observe(section);
-    });
-  }
 }());

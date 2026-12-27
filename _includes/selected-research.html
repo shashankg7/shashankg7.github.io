@@ -1,5 +1,5 @@
 <section class="selected-research" aria-labelledby="selected-research-title">
-  <div class="research-heading"><div><span class="research-eyebrow">THE RESEARCH, IN MOTION</span><h2 id="selected-research-title">Three ideas to play with<span>↗</span></h2></div><p>Less uncertainty. Better decisions.<br>A quick look inside the work.</p></div>
+  <div class="research-heading"><h2 id="selected-research-title">Selected research</h2>{% if page.url == '/' %}<a href="/publications/#publications">All publications ↗</a>{% else %}<a href="#publications">Search publications ↓</a>{% endif %}</div>
   <div class="research-grid">
     <article class="research-card research-card--variance">
       <button class="research-preview" type="button" aria-label="Play preview: additive control variates" aria-pressed="false">
@@ -7,7 +7,7 @@
         <video muted loop playsinline preload="none" aria-hidden="true" data-src="{{ '/videos/acv-explainer.mp4' | relative_url }}"></video><span class="preview-cue">▶ Preview the idea</span>
       </button>
       <p class="research-meta">01 / OFF-POLICY EVALUATION · SIGIR 2026</p>
-      <h3>Additive control variates</h3><p>Getting more reliable answers out of the data you already have.</p>
+      <h3>Additive control variates</h3><p>Can we compare two policies more precisely using the same logged data?</p>
       <div class="research-links"><a href="https://drive.google.com/file/d/1lIduaeJ728N0VVrTSuFu_T2rMuZ-F0F-/view?usp=sharing">Read paper ↗</a><a href="{{ '/videos/acv-explainer.mp4' | relative_url }}">Watch video ↗</a></div>
     </article>
     <article class="research-card research-card--diffusion">
@@ -16,7 +16,7 @@
         <video muted loop playsinline preload="none" aria-hidden="true" data-src="{{ '/videos/loop-explainer.mp4' | relative_url }}"></video><span class="preview-cue">▶ Preview the idea</span>
       </button>
       <p class="research-meta">02 / GENERATIVE MODELS · TMLR 2026</p>
-      <h3>A better learning LOOP</h3><p>A simple reinforcement learning method for text-to-image diffusion fine-tuning.</p>
+      <h3>A better learning LOOP</h3><p>How can feedback help a diffusion model generate better images?</p>
       <div class="research-links"><a href="https://openreview.net/forum?id=i8WJhKn455">Read paper ↗</a><a href="{{ '/videos/loop-explainer.mp4' | relative_url }}">Watch video ↗</a></div>
     </article>
     <article class="research-card research-card--safety">
@@ -25,7 +25,7 @@
         <video muted loop playsinline preload="none" aria-hidden="true" data-src="{{ '/videos/safe-cltr-explainer.mp4' | relative_url }}"></video><span class="preview-cue">▶ Preview the idea</span>
       </button>
       <p class="research-meta">03 / LEARNING TO RANK · CIKM 2024</p>
-      <h3>Better rankings. Safer steps.</h3><p>Practical safety guarantees for learning ranking policies from logged feedback.</p>
+      <h3>Better rankings. Safer steps.</h3><p>How far should a new ranking move from the one that collected the clicks?</p>
       <div class="research-links"><a href="https://drive.google.com/file/d/1WPGxFq07Qkj6sNEXpCOt_pAD6Hih6sBI/view?usp=sharing">Read paper ↗</a><a href="{{ '/videos/safe-cltr-explainer.mp4' | relative_url }}">Watch video ↗</a></div>
     </article>
   </div>

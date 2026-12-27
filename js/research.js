@@ -64,7 +64,7 @@
     ranking: /rank|search|retrieval/,
     evaluation: /off-policy|control variate|counterfactual|baseline|a\/b testing/,
     generative: /diffusion|generative/,
-    language: /text|tweet|social media|drug|hate speech|news/
+    language: /text|tweet|social media|drug|hate speech|news|recommend/
   };
   const update = () => {
     const query = search.value.trim().toLowerCase();
@@ -74,7 +74,11 @@
       entry.element.hidden = !match;
       if (match) visible++;
     });
-    years.forEach((year) => { year.element.hidden = year.entries.every((entry) => entry.element.hidden); });
+    years.forEach((year) => {
+      year.element.hidden = year.entries.every((entry) => entry.element.hidden);
+      const link = yearNav.querySelector('a[href="#' + year.element.id + '"]');
+      if (link) link.hidden = year.element.hidden;
+    });
     count.textContent = `${visible} of ${entries.length} publications${visible === 0 ? ' — try another search.' : ''}`;
   };
   controls.querySelectorAll('[data-topic]').forEach((button) => {
