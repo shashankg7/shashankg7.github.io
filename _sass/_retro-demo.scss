@@ -2,11 +2,11 @@
 .retro-demo {
   --paper: #f7f3e8;
   --paper-bright: #fffdf7;
-  --ink: #17151c;
-  --violet: #4630c8;
-  --violet-soft: #c8c0ff;
-  --acid: #d7ff4f;
-  --coral: #c23a1f;
+  --ink: #18171c;
+  --violet: #5938ff;
+  --violet-soft: #dcd2ff;
+  --acid: #d6ff45;
+  --coral: #ff5035;
   --coral-soft: #ffc6b9;
   --grid: rgba(23, 21, 28, .08);
   --hard-shadow: 5px 5px 0 var(--ink);
@@ -144,109 +144,48 @@
   box-shadow: 1px 1px 0 var(--paper-bright);
 }
 
-/* Hero workstation */
+/* The introduction sits directly on the paper. */
 .retro-demo .hero {
-  --pointer-x: 35%;
-  --pointer-y: 45%;
-  background:
-    linear-gradient(rgba(247, 243, 232, .78), rgba(247, 243, 232, .78)),
-    radial-gradient(circle, var(--grid) 1.25px, transparent 1.25px);
-  background-size: auto, 18px 18px;
-  border-bottom: 3px solid var(--ink);
-  gap: clamp(2rem, 5vw, 5rem);
-  grid-template-columns: minmax(0, 1.35fr) minmax(17rem, .65fr);
-  min-height: min(52rem, calc(100vh - 4.9rem));
-  padding-bottom: clamp(7rem, 14vh, 10rem);
-  padding-top: clamp(5rem, 12vh, 8rem);
-}
-
-.retro-demo .hero::after {
-  background: radial-gradient(24rem circle at var(--pointer-x) var(--pointer-y), rgba(70, 48, 200, .08), transparent 72%);
-}
-
-.retro-demo .hero-identity,
-.retro-demo .hero-profile {
-  background: var(--paper-bright);
-  border: 3px solid var(--ink);
-  box-shadow: var(--hard-shadow);
-  min-width: 0;
-  padding: 4.4rem clamp(1.25rem, 3vw, 2.5rem) 2.25rem;
-  position: relative;
-  z-index: 2;
-}
-
-.retro-demo .hero-identity::before,
-.retro-demo .hero-profile::before {
   align-items: center;
-  background: var(--violet);
-  border-bottom: 3px solid var(--ink);
-  color: white;
-  content: 'Introduction';
-  display: flex;
-  font-family: var(--mono);
-  font-size: .75rem;
-  height: 2.25rem;
-  left: 0;
-  letter-spacing: .07em;
-  padding: 0 .75rem;
-  position: absolute;
-  right: 0;
-  text-transform: uppercase;
-  top: 0;
+  gap: 6%;
+  grid-template-columns: 54% 40%;
+  min-height: 0;
+  padding-block: clamp(4rem, 7vw, 7rem);
+  overflow: visible;
 }
-
-.retro-demo .hero-identity::after,
-.retro-demo .hero-profile::after {
-  background: var(--paper-bright);
-  border: 2px solid var(--ink);
-  content: '';
-  height: .72rem;
-  position: absolute;
-  right: .75rem;
-  top: .72rem;
-  width: .72rem;
+.retro-demo .hero::after {
+  background: radial-gradient(circle, #5938ff 1.4px, transparent 1.6px) 0 0 / 18px 18px;
+  mask-image: radial-gradient(12rem circle at var(--pointer-x) var(--pointer-y), #0008, transparent);
 }
-
-.retro-demo .hero-profile {
-  align-self: center;
-  border-left: 3px solid var(--ink);
-  padding-left: 1.3rem;
-}
-
-.retro-demo .hero-profile::before {
-  background: var(--coral);
-  content: 'At a glance';
-}
-
 .retro-demo .hero h1 {
-  color: var(--ink);
-  font-size: clamp(4rem, 7vw, 6.65rem);
-  line-height: .82;
-  margin: 0 0 2.2rem;
-  max-width: 100%;
-  text-shadow: 5px 5px 0 var(--violet-soft);
+  font-size: min(7.1vw, 6.1rem);
+  line-height: .91;
+  letter-spacing: -.065em;
   text-transform: uppercase;
 }
-
 .retro-demo .hero h1 span {
   color: var(--violet);
-  display: block;
-  text-shadow: 5px 5px 0 var(--acid);
+  position: relative;
+  width: fit-content;
+  text-shadow: 4px 4px var(--violet-soft);
 }
-
+.retro-demo .hero h1 span::after, .retro-demo .intro-copy a::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: .19em;
+  background: var(--coral);
+  clip-path: polygon(0 55%, 24% 18%, 70% 5%, 100% 30%, 70% 30%, 35% 51%, 83% 45%, 99% 72%, 56% 66%, 1% 90%);
+  transform-origin: left;
+}
 .retro-demo .hero-lead {
   color: var(--ink);
-  font-family: var(--mono);
-  font-size: clamp(.95rem, 1.8vw, 1.2rem);
-  line-height: 1.65;
-  max-width: 48rem;
+  font: 400 clamp(1.05rem, 1.5vw, 1.28rem)/1.55 system-ui, sans-serif;
+  max-width: 46ch;
 }
-
-.retro-demo .hero-lead::before {
-  color: var(--coral);
-  content: '> ';
-  font-weight: 700;
-}
+.retro-demo .intro-copy a { position: relative; }
+.retro-demo .intro-copy a::after { transform: scaleX(0); transition: transform .25s; }
+.retro-demo .intro-copy a:hover::after { transform: scaleX(1); }
 
 .retro-demo .hero-actions {
   gap: .8rem;
@@ -337,41 +276,6 @@
   gap: clamp(2rem, 5vw, 5rem);
   padding-bottom: clamp(5rem, 9vw, 8rem);
   padding-top: clamp(5rem, 9vw, 8rem);
-}
-
-.retro-demo .intro-section > div:first-child,
-.retro-demo .intro-copy {
-  background: var(--paper-bright);
-  border: 3px solid var(--ink);
-  box-shadow: var(--hard-shadow);
-  padding: 3.7rem 1.5rem 1.8rem;
-  position: relative;
-}
-
-.retro-demo .intro-section > div:first-child::before,
-.retro-demo .intro-copy::before {
-  align-items: center;
-  background: var(--acid);
-  border-bottom: 3px solid var(--ink);
-  color: var(--ink);
-  content: 'about.txt';
-  display: flex;
-  font-family: var(--mono);
-  font-size: .75rem;
-  font-weight: 700;
-  height: 2.2rem;
-  left: 0;
-  letter-spacing: .08em;
-  padding: 0 .75rem;
-  position: absolute;
-  right: 0;
-  text-transform: uppercase;
-  top: 0;
-}
-
-.retro-demo .intro-copy::before {
-  background: var(--coral-soft);
-  content: 'notes.md';
 }
 
 .retro-demo .intro-section h2 {
@@ -810,9 +714,8 @@
     grid-template-columns: 1fr;
   }
 
-  .retro-demo .hero-profile {
-    margin-left: 3rem;
-  }
+  .retro-demo .hero { gap: 2rem; padding-block: 3rem; }
+  .retro-demo .hero h1 { font-size: min(13.6vw, 6rem); }
 }
 
 @media (max-width: 42rem) {
@@ -839,22 +742,7 @@
     padding-right: 1rem;
   }
 
-  .retro-demo .hero-identity,
-  .retro-demo .hero-profile {
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-
-  .retro-demo .hero-profile {
-    margin-left: 0;
-  }
-
-  .retro-demo .hero h1 {
-    font-size: clamp(3.6rem, 19vw, 5.5rem);
-    text-shadow: 3px 3px 0 var(--violet-soft);
-  }
-
-  .retro-demo .intro-section > div:first-child,
-  .retro-demo .intro-copy,
+  .retro-demo .hero-actions a { font-size: .69rem; padding: .7rem; }
   .retro-demo .trajectory-map,
   .retro-demo .updates-section > ul,
   .retro-demo .updates-archive,
@@ -913,9 +801,7 @@
     display: inline;
   }
 
-  .retro-demo .hero h1 {
-    font-size: min(5.5rem, 10.5vw);
-  }
+  .retro-demo .hero h1 { font-size: 13.6vw; }
 
   .retro-demo .post-header h1 {
     font-size: min(3.5rem, 11.5vw);

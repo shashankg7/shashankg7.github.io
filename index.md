@@ -6,24 +6,16 @@ permalink: /
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-identity">
     <h1 id="hero-title">Hello, I’m <span>Shashank.</span></h1>
-    <p class="hero-lead">I’m a Senior Applied Scientist at Microsoft AI. I build machine learning systems that learn safely and effectively from human behavior.</p>
+    <p class="hero-lead">I’m a Senior Applied Scientist at <strong>Microsoft AI</strong> in Bengaluru. I study how ranking and recommendation systems can learn safely from the choices we make.</p>
     <div class="hero-actions">
       <a href="/publications/">View research <span aria-hidden="true">↗</span></a>
       <a href="/resume-final.pdf">Read my CV <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <aside class="hero-profile" aria-label="Current role and research focus">
-    <div class="profile-row"><span>Currently</span><strong>Microsoft AI</strong></div>
-    <div class="profile-row"><span>Based in</span><strong>Bengaluru, India</strong></div>
-    <div class="profile-row"><span>Working on</span><strong>Ranking, recommendation, and reinforcement learning</strong></div>
-  </aside>
-  <div class="research-ticker" aria-label="Research areas: reinforcement learning, recommender systems, off-policy evaluation, learning to rank, and generative models">
-    <div class="research-track" aria-hidden="true">
-      <span>Reinforcement learning</span><i>✦</i><span>Recommender systems</span><i>✦</i><span>Off-policy evaluation</span><i>✦</i><span>Learning to rank</span><i>✦</i><span>Generative models</span><i>✦</i>
-      <span>Reinforcement learning</span><i>✦</i><span>Recommender systems</span><i>✦</i><span>Off-policy evaluation</span><i>✦</i><span>Learning to rank</span><i>✦</i><span>Generative models</span><i>✦</i>
-    </div>
-  </div>
+  {% include rank-feed.html %}
 </section>
+
+{% include selected-research.html %}
 
 <section class="intro-section reveal-section" aria-labelledby="about-title">
   <div>
@@ -31,7 +23,7 @@ permalink: /
     <h2 id="about-title">A little about me.</h2>
   </div>
   <div class="intro-copy" markdown="1">
-I’m a Senior Applied Scientist at Microsoft AI, working on machine learning for ads. My research asks a practical question: how can intelligent systems learn safely and effectively from the people who use them?
+At Microsoft AI, I work on machine learning for ads. One question behind my research: did you click a result because it was the best match, or because it came first?
 
 I completed my PhD at the [Information Retrieval Lab](http://irlab.science.uva.nl) at the University of Amsterdam, supervised by [Prof. Maarten de Rijke](https://staff.fnwi.uva.nl/m.derijke/) and [Prof. Harrie Oosterhuis](https://harrieo.github.io/). My thesis focused on off-policy evaluation and learning for ranking and recommendation systems.
 

@@ -2,11 +2,68 @@
   var hero = document.querySelector('.hero');
   var finePointer = window.matchMedia('(pointer: fine)').matches;
 
-  if (hero && finePointer) {
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var feed = document.querySelector('.feed-items');
+  if (feed) {
+    const cards = Array.from(feed.children);
+    const status = document.querySelector('.feed-status');
+    let drag;
+    function reorder(card, target) {
+      const before = cards.map(item => item.offsetTop);
+      const others = Array.from(feed.children).filter(item => item !== card);
+      feed.insertBefore(card, others[target] || null);
+      card.focus({preventScroll: true});
+      status.textContent = card.childNodes[2].textContent.trim() + ' ranked ' + (target + 1) + ' of ' + cards.length;
+      if (!still) cards.forEach((item, i) => {
+        const delta = before[i] - item.offsetTop;
+        if (delta) item.animate([{translate:'0 ' + delta + 'px'}, {translate:'0 0'}], {duration:240, easing:'ease-out'});
+      });
+    }
+    cards.forEach(card => {
+      const index = () => Array.from(feed.children).indexOf(card);
+      card.addEventListener('keydown', event => {
+        if (!['ArrowUp','ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        reorder(card, Math.max(0, Math.min(cards.length - 1, index() + (event.key === 'ArrowUp' ? -1 : 1))));
+      });
+      card.addEventListener('click', event => {
+        if (!event.detail) reorder(card, (index() + cards.length - 1) % cards.length);
+      });
+      card.addEventListener('pointerdown', event => {
+        if (event.button !== 0 || drag) return;
+        card.setPointerCapture(event.pointerId);
+        drag = {id:event.pointerId, y:event.clientY};
+      });
+      card.addEventListener('pointermove', event => {
+        if (!drag || drag.id !== event.pointerId) return;
+        const lift = event.clientY - drag.y;
+        if (Math.abs(lift) > 5) card.classList.add('dragging');
+        card.style.setProperty('--lift', lift + 'px');
+      });
+      card.addEventListener('pointerup', event => {
+        if (!drag || drag.id !== event.pointerId) return;
+        const distance = event.clientY - drag.y;
+        const step = feed.children[1].offsetTop - feed.children[0].offsetTop;
+        const target = Math.abs(distance) < 6 ? (index() + cards.length - 1) % cards.length :
+          Math.max(0, Math.min(cards.length - 1, index() + Math.round(distance / step)));
+        drag = null;
+        card.classList.remove('dragging');
+        reorder(card, target);
+      });
+      card.addEventListener('lostpointercapture', event => {
+        if (drag && drag.id === event.pointerId) drag = null;
+        card.classList.remove('dragging');
+      });
+    });
+  }
+
+  if (hero && finePointer && !still) {
     hero.addEventListener('pointermove', function (event) {
       var bounds = hero.getBoundingClientRect();
       hero.style.setProperty('--pointer-x', (event.clientX - bounds.left) + 'px');
       hero.style.setProperty('--pointer-y', (event.clientY - bounds.top) + 'px');
+      hero.style.setProperty('--dx', ((event.clientX - bounds.left) / bounds.width - .5) * 22 + 'px');
+      hero.style.setProperty('--dy', ((event.clientY - bounds.top) / bounds.height - .5) * 22 + 'px');
     });
 
     hero.addEventListener('pointerleave', function () {
@@ -134,7 +191,7 @@
         threadContext.bezierCurveTo(previous.x, middleY, current.x, middleY, current.x, current.y);
       }
       threadContext.strokeStyle = color;
-      threadContext.lineWidth = 2;
+      threadContext.lineWidth = 3;
       threadContext.shadowColor = color;
       threadContext.shadowBlur = 10;
       threadContext.stroke();
@@ -191,10 +248,16 @@
       });
     }
 
+    let velocity = 0, previousTime;
     function drawThreads(time) {
-      threadPointer.x += (threadPointer.targetX - threadPointer.x) * .09;
-      threadPointer.y += (threadPointer.targetY - threadPointer.y) * .09;
-      threadPointer.strength += (threadPointer.targetStrength - threadPointer.strength) * .075;
+      const dt = Math.min((time - previousTime) / 1000 || 0, .032);
+      previousTime = time;
+      const follow = 1 - Math.exp(-10 * dt);
+      threadPointer.x += (threadPointer.targetX - threadPointer.x) * follow;
+      threadPointer.y += (threadPointer.targetY - threadPointer.y) * follow;
+      velocity += (threadPointer.targetStrength - threadPointer.strength) * 150 * dt;
+      velocity *= Math.exp(-12 * dt);
+      threadPointer.strength += velocity * dt;
       threadContext.clearRect(0, 0, threadWidth, threadHeight);
       var compact = window.innerWidth <= 928;
       var workX = compact ? 12 : 18;

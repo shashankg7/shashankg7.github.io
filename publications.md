@@ -7,6 +7,8 @@ kicker: Publications & papers
 
 <p class="page-deck">A comprehensive record of my work on reinforcement learning, ranking, recommendation, and generative models.</p>
 
+{% include selected-research.html %}
+
 ### PhD thesis
 
 <b>Safe, Efficient, and Robust Reinforcement Learning for Ranking and Diffusion Models</b>. PhD thesis, University of Amsterdam ([PDF](https://dare.uva.nl/search?identifier=669b7ddf-8c57-44c1-917d-9160ae14c04e)).
@@ -28,6 +30,19 @@ FIRE 2023 — Tutorial ([website & slides](https://sites.google.com/view/fire-20
 
 
 ### Publications
+
+<div data-publication-controls hidden>
+  <label class="research-search-label" for="publication-search">SEARCH THE ARCHIVE</label>
+  <input class="research-search" id="publication-search" type="search" placeholder="Try a title, topic, venue, or author…">
+  <div class="research-filters" aria-label="Filter publications by topic">
+    <button type="button" data-topic="all" aria-pressed="true">All work</button>
+    <button type="button" data-topic="ranking" aria-pressed="false">Ranking</button>
+    <button type="button" data-topic="evaluation" aria-pressed="false">Policy evaluation</button>
+    <button type="button" data-topic="generative" aria-pressed="false">Generative models</button>
+    <button type="button" data-topic="language" aria-pressed="false">Language & recommendation</button>
+  </div>
+  <p class="research-result-count" role="status" aria-live="polite"></p>
+</div>
 
 <nav class="publication-years" aria-label="Publication years">
   <a href="#year-2026">2026</a><a href="#year-2025">2025</a><a href="#year-2024">2024</a><a href="#year-2023">2023</a><a href="#year-2021">2021</a><a href="#year-2020">2020</a><a href="#year-2018">2018</a><a href="#year-2017">2017</a>

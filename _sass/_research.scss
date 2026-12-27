@@ -1,0 +1,44 @@
+.selected-research { margin: 4rem 0; color: #18171c; }
+.research-heading { display: flex; justify-content: space-between; gap: 2rem; align-items: end; margin-bottom: 1.8rem; }
+.research-eyebrow, .research-meta, .research-footnote { font-family: monospace; }
+.research-eyebrow { font-size: .72rem; letter-spacing: .12em; }
+.research-heading h2 { margin: .4rem 0 0; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.1; letter-spacing: -.045em; }
+.research-heading h2 span { color: #5938ff; padding-left: .3em; }
+.research-heading > p { font-size: .87rem; margin: 0; }
+.research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
+.research-card { min-width: 0; }
+.research-preview { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 0; overflow: hidden; color: #18171c; background: #dcd2ff; cursor: pointer; aspect-ratio: 18/11; }
+.research-card--diffusion .research-preview { background: #d6ff45; }
+.research-card--safety .research-preview { background: #ff5035; }
+.research-preview svg { width: 100%; height: 100%; display: block; }
+.research-preview svg text { font: bold 11px monospace; letter-spacing: 2px; fill: #18171c; }
+.research-preview svg path { fill: none; stroke: #18171c; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.research-preview .diagram-grid { opacity: .15; stroke-width: 1; }
+.research-preview .variance-noisy { stroke: #5938ff; opacity: .65; stroke-width: 2; }
+.research-preview .variance-smooth { stroke-width: 5; }
+.research-preview circle { fill: #d6ff45; stroke: #18171c; stroke-width: 2; }
+.research-preview .diffusion-flower { fill: #5938ff; }
+.research-preview rect { fill: none; stroke: #18171c; stroke-width: 2; }
+.research-preview rect[fill] { stroke: none; }
+.research-preview .safety-route { stroke-dasharray: 5 7; stroke-width: 2; }
+.research-preview .safety-star { fill: #d6ff45; }
+.research-preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #18171c; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.research-preview.is-playing video { opacity: 1; }
+.preview-cue { position: absolute; bottom: .55rem; right: .6rem; padding: .25rem .45rem; background: #f7f3e8; font: .62rem monospace; }
+.research-preview:focus-visible { outline: 3px solid #5938ff; outline-offset: 5px; }
+.research-meta { font-size: .59rem; letter-spacing: .035em; margin: 1rem 0 .5rem; }
+.research-card h3 { font-size: 1.25rem; line-height: 1.15; margin: 0 0 .6rem; letter-spacing: -.025em; }
+.research-card > p:not(.research-meta) { font-size: .88rem; line-height: 1.55; margin: 0 0 1rem; }
+.research-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .75rem; font-weight: 600; }
+.research-links a { color: #5938ff; }
+.research-footnote { font-size: .65rem; margin-top: 1.4rem; opacity: .65; }
+.research-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 1rem; }
+.research-filters button { border: 1px solid #18171c; border-radius: 0; padding: .45rem .8rem; background: transparent; color: #18171c; font: .75rem monospace; cursor: pointer; }
+.research-filters button[aria-pressed="true"] { color: #f7f3e8; background: #5938ff; border-color: #5938ff; }
+.research-search { width: 100%; max-width: 29rem; border: 0; border-bottom: 2px solid #18171c; background: transparent; color: #18171c; padding: .7rem 0; font: inherit; border-radius: 0; }
+.research-search-label { display: block; font: .7rem monospace; margin-top: 2rem; }
+.research-result-count { font: .7rem monospace; margin: .8rem 0 1.5rem; }
+.publication-entry[hidden], .publication-year[hidden] { display: none !important; }
+@media (max-width: 760px) { .research-grid { gap: 1rem; } .research-heading { display: block; } .research-heading > p { margin-top: 1rem; } .research-meta { font-size: .55rem; } .research-card h3 { font-size: 1.05rem; } }
+@media (max-width: 560px) { .research-grid { grid-template-columns: 1fr; gap: 2rem; } .research-preview { max-height: 260px; } .selected-research { margin: 2.8rem 0; } .research-meta { font-size: .65rem; } .research-card h3 { font-size: 1.4rem; } }
+@media (prefers-reduced-motion: reduce) { .research-preview video { transition: none; } }
