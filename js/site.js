@@ -180,6 +180,10 @@
     var threadHeight = 0;
     var threadRatio = 1;
     var reduceThreadMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const interactiveRail = finePointer && !reduceThreadMotion;
+    const narrowTimeline = window.matchMedia('(max-width: 44rem)');
+    const workColor = 'rgba(98, 70, 234, 1)';
+    const studyColor = 'rgba(255, 107, 74, 1)';
     var threadPointer = {
       x: 0,
       y: 0,
@@ -204,7 +208,16 @@
       if (reduceThreadMotion) drawThreads(0);
     }
 
+    function leftPull(baseX) {
+      // Follow the mouse closely near the rail, then keep moving across the cards.
+      const travel = narrowTimeline.matches ? 22 : 46;
+      const distance = threadPointer.x - baseX;
+      const near = clamp(distance * .55, 9 - baseX, travel * .4);
+      return (near + travel * .6 * clamp(distance / threadWidth, 0, 1)) * threadPointer.strength;
+    }
+
     function milestonePoints(selector, baseX, time, compact) {
+      const right = selector === '.trajectory-study';
       var points = Array.prototype.map.call(trajectory.querySelectorAll(selector), function (card, index) {
         // Use layout coordinates so a card's sway cannot feed back into itself.
         var cardLeft = card.offsetLeft;
@@ -216,27 +229,28 @@
           key: card.getAttribute('data-milestone'),
           x: baseX + drift,
           y: cardTop + card.offsetHeight / 2,
-          anchorX: selector.indexOf('work') > -1 ?
-            cardLeft : cardLeft + card.offsetWidth
+          anchorX: right ? cardLeft + card.offsetWidth : cardLeft
         };
 
         if (threadPointer.strength > .001) {
           var distanceY = point.y - threadPointer.y;
-          var influence = Math.exp(-(distanceY * distanceY) / 64800) * threadPointer.strength;
-          point.x += clamp((threadPointer.x - baseX) * .16, -56, 56) * influence;
+          var influence = Math.exp(-(distanceY * distanceY) / 64800);
+          var pull = right ? clamp((threadPointer.x - baseX) * .16, -56, 56) * threadPointer.strength : leftPull(baseX);
+          point.x += pull * influence;
+          if (!right) point.x = Math.max(8, point.x);
         }
 
         return point;
       });
 
       // The education cards share one offset while their thread bends independently.
-      var studyOffset = selector === '.trajectory-study' && points.length
+      var studyOffset = right && points.length
         ? points.reduce(function (sum, point) { return sum + point.x - baseX; }, 0) / points.length
         : null;
-      var limit = window.innerWidth <= 672 ? 3 : 8;
+      var limit = narrowTimeline.matches ? 4 : 8;
       points.forEach(function (point) {
         var offset = studyOffset === null ? point.x - baseX : studyOffset;
-        var shift = finePointer && !reduceThreadMotion ? clamp(offset * .3, -limit, limit) : 0;
+        var shift = interactiveRail ? clamp(offset * .3, -limit, limit) : 0;
         point.card.style.setProperty('--card-shift-x', shift.toFixed(2) + 'px');
         point.anchorX += shift;
       });
@@ -261,7 +275,7 @@
       threadContext.shadowBlur = 0;
     }
 
-    function drawTrack(points, color, startX, endY) {
+    function drawTrack(points, trackColor, startX, endY) {
       var trackEnd = endY === undefined ? threadHeight : Math.min(endY, threadHeight);
       var pathPoints = [{ x: startX, y: 0 }].concat(points.map(function (point) {
         return { x: point.x, y: point.y };
@@ -269,22 +283,24 @@
 
       if (threadPointer.strength > .001 && threadPointer.y > 0 && threadPointer.y < trackEnd) {
         pathPoints.push({
-          x: startX + clamp((threadPointer.x - startX) * .14, -68, 68) * threadPointer.strength,
+          x: startX + (trackColor === workColor ? leftPull(startX) :
+            clamp((threadPointer.x - startX) * .14, -68, 68) * threadPointer.strength),
           y: threadPointer.y
         });
         pathPoints.sort(function (first, second) { return first.y - second.y; });
       }
 
-      strokeThread(pathPoints, color);
+      strokeThread(pathPoints, trackColor);
 
       if (trackEnd < threadHeight) {
         threadContext.beginPath();
         threadContext.arc(startX, trackEnd, 3, 0, Math.PI * 2);
-        threadContext.fillStyle = color;
+        threadContext.fillStyle = trackColor;
         threadContext.fill();
       }
 
       points.forEach(function (point) {
+        const color = point.card.classList.contains('trajectory-study') ? studyColor : workColor;
         var active = point.key === activeMilestone;
         threadContext.beginPath();
         threadContext.moveTo(point.anchorX, point.y);
@@ -320,10 +336,9 @@
     }
 
     let velocity = 0, previousTime;
-    const narrowTimeline = window.matchMedia('(max-width: 44rem)');
     let frameId;
     function drawThreads(time) {
-      if (narrowTimeline.matches) return;
+      if (narrowTimeline.matches && !interactiveRail) return;
       const dt = Math.min((time - previousTime) / 1000 || 0, .032);
       previousTime = time;
       const follow = 1 - Math.exp(-10 * dt);
@@ -335,18 +350,21 @@
       threadContext.clearRect(0, 0, threadWidth, threadHeight);
       var compact = window.innerWidth <= 928;
       var workX = compact ? 12 : 18;
-      var studyX = compact ? threadWidth - 12 : threadWidth - 18;
-      var workPoints = milestonePoints('.trajectory-work', workX, time, compact);
-      var studyPoints = milestonePoints('.trajectory-study', studyX, time + 700, compact);
-      drawTrack(workPoints, 'rgba(98, 70, 234, 1)', workX);
-      var studyEnd = studyPoints.length ?
-        Math.max.apply(null, studyPoints.map(function (point) { return point.y; })) + 72 : undefined;
-      drawTrack(studyPoints, 'rgba(255, 107, 74, 1)', studyX, studyEnd);
+      var workPoints = milestonePoints(narrowTimeline.matches ? '.trajectory-card' : '.trajectory-work', workX, time, compact);
+      drawTrack(workPoints, workColor, workX);
+      if (!narrowTimeline.matches) {
+        var studyX = threadWidth - workX;
+        var studyPoints = milestonePoints('.trajectory-study', studyX, time + 700, compact);
+        var studyEnd = studyPoints.length ?
+          Math.max.apply(null, studyPoints.map(function (point) { return point.y; })) + 72 : undefined;
+        drawTrack(studyPoints, studyColor, studyX, studyEnd);
+      }
       if (!reduceThreadMotion) frameId = window.requestAnimationFrame(drawThreads);
     }
 
     document.documentElement.classList.add('has-trajectory');
-    if (finePointer && !reduceThreadMotion) {
+    if (interactiveRail) {
+      trajectory.classList.add('has-live-rail');
       trajectory.addEventListener('pointermove', function (event) {
         var bounds = trajectory.getBoundingClientRect();
         threadPointer.targetX = event.clientX - bounds.left;
@@ -372,11 +390,11 @@
       card.addEventListener('blur', deactivate);
     });
 
-    // On phones the timeline is a static rail. Only animate a visible desktop map.
+    // Narrow touch and reduced-motion layouts use the static CSS rail.
     let visible = true;
     function refreshTimeline() {
       window.cancelAnimationFrame(frameId);
-      if (!visible || narrowTimeline.matches) return;
+      if (!visible || (narrowTimeline.matches && !interactiveRail)) return;
       resizeThread();
       if (!reduceThreadMotion) frameId = window.requestAnimationFrame(drawThreads);
     }

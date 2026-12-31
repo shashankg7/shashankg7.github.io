@@ -1,4 +1,4 @@
-/* Speaking archive: slide covers where available, with topic art underneath. */
+/* Speaking archive: a printed index with original, topic-specific cover art. */
 .retro-demo.talks-page .post-header {
   background: transparent;
   border: 0;
@@ -73,9 +73,8 @@
   border-bottom: 1px solid #a59e93;
   display: grid;
   gap: clamp(1rem, 3vw, 2rem);
-  grid-template-columns: clamp(8.5rem, 21vw, 14rem) minmax(0, 1fr);
+  grid-template-columns: clamp(7.5rem, 18vw, 11rem) minmax(0, 1fr);
   padding: 1.4rem 0;
-  position: relative;
 }
 
 .talk-thumb {
@@ -120,37 +119,6 @@
 .talk-thumb--acid { background: #d6ff45; }
 .talk-thumb--coral { background: #ff5035; }
 .talk-thumb--lavender { background: #dcd2ff; }
-
-.talk-thumb--slide {
-  aspect-ratio: 16 / 9;
-  overflow: visible;
-}
-
-.talk-thumb--slide img {
-  height: 100%;
-  inset: 0;
-  object-fit: cover;
-  position: absolute;
-  transform-origin: left top;
-  width: 100%;
-  z-index: 1;
-}
-
-@media (hover: hover) and (min-width: 48rem) {
-  .talk-thumb--slide img {
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-
-  .talk-thumb--slide:hover {
-    z-index: 2;
-  }
-
-  .talk-thumb--slide:hover img {
-    box-shadow: 0 5px 18px #18171c55;
-    outline: 2px solid #18171c;
-    transform: scale(1.65);
-  }
-}
 
 .retro-demo.talks-page .talk-details .talk-meta {
   color: #51495a;
@@ -217,7 +185,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .retro-demo.talks-page .talk-row,
-  .talk-thumb--slide img,
   .retro-demo.talks-page .talk-links a {
     animation: none;
     transition: none;

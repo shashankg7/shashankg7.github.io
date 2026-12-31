@@ -94,6 +94,7 @@
   letter-spacing: -.055em;
 }
 .retro-demo .trajectory-heading { margin-bottom: 2rem; }
+#trajectory-title { scroll-margin-top: 6rem; }
 .retro-demo .intro-section h2 { text-wrap: balance; }
 .retro-demo .trajectory-map::before { z-index: 2; }
 .retro-demo .trajectory-label { z-index: 3; }
@@ -141,13 +142,16 @@
     background: var(--ink);
   }
   .trajectory-label, .trajectory-canvas { display: none; }
+  .retro-demo .trajectory-map.has-live-rail { padding-left: 2.75rem; }
+  .has-live-rail .trajectory-canvas { display: block; }
+  .retro-demo .trajectory-map.has-live-rail::before,
+  .retro-demo .has-live-rail .trajectory-card::before { content: none; }
   .retro-demo .trajectory-map .trajectory-card {
     grid-area: auto;
     width: 100%;
     margin: 0;
     padding: .9rem;
     text-align: left;
-    transform: none;
     --rail: var(--violet);
     border-left: 4px solid var(--rail);
     box-shadow: 2px 2px var(--ink);

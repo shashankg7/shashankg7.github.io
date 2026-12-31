@@ -48,19 +48,19 @@ kicker: Speaking
 
   <ol class="talk-list">
     <li class="talk-row">
-      <div class="talk-thumb talk-thumb--slide talk-thumb--violet" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-orbit"/></svg><img src="{{ '/images/talks/nykaa.png' | relative_url }}" alt="" width="960" height="540"></div>
+      <div class="talk-thumb talk-thumb--violet" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-orbit"/></svg><span>01 / RL</span></div>
       <div class="talk-details"><p class="talk-meta">Jul 2026 · Invited talk · Nykaa, Bangalore</p><h2>RL for Personalization and Post-Training Diffusion Models</h2><p class="talk-links"><a href="https://docs.google.com/presentation/d/1_kA6kpCPpwe9Egr5Ai0CpCijx4SlQCKc9lu9BxkIwow/edit?usp=sharing">Slides ↗</a></p></div>
     </li>
     <li class="talk-row">
-      <div class="talk-thumb talk-thumb--slide talk-thumb--acid" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-rank"/></svg><img src="{{ '/images/talks/ebay.png' | relative_url }}" alt="" width="960" height="540"></div>
+      <div class="talk-thumb talk-thumb--acid" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-rank"/></svg><span>02 / RANK</span></div>
       <div class="talk-details"><p class="talk-meta">Jan 2026 · Invited talk · eBay, San Jose (remote)</p><h2>Reinforcement Learning for Search and Recommendations: Past and Future</h2><p class="talk-links"><a href="https://docs.google.com/presentation/d/1vEBxDjbNOnLzq2pt5K7U5YHfdyiAVxxM136KzX5_fm0/edit?usp=sharing">Slides ↗</a></p></div>
     </li>
     <li class="talk-row">
-      <div class="talk-thumb talk-thumb--slide talk-thumb--coral" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-path"/></svg><img src="{{ '/images/talks/lossfunk.png' | relative_url }}" alt="" width="960" height="540"></div>
+      <div class="talk-thumb talk-thumb--coral" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-path"/></svg><span>03 / RL</span></div>
       <div class="talk-details"><p class="talk-meta">Aug 2025 · Invited talk · LossFunk, Bangalore</p><h2>Fundamentals of Reinforcement Learning: Search, Ranking, and Post-Training Foundation Models</h2><p class="talk-links"><a href="https://docs.google.com/presentation/d/1FgtISJSMAcuntLOEnDqRhBMfqJz5MP7LxZq-U81I1AA/edit?usp=sharing">Slides ↗</a></p></div>
     </li>
     <li class="talk-row">
-      <div class="talk-thumb talk-thumb--slide talk-thumb--lavender" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-rank"/></svg><img src="{{ '/images/talks/wsdm.png' | relative_url }}" alt="" width="800" height="450"></div>
+      <div class="talk-thumb talk-thumb--lavender" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-rank"/></svg><span>04 / ULTR</span></div>
       <div class="talk-details"><p class="talk-meta">Mar 2024 · Tutorial · WSDM</p><h2>Unbiased Learning to Rank: On Recent Advances and Practical Applications</h2><p class="talk-links"><a href="https://sites.google.com/view/wsdm-2024-tutorial-ultr/">Website ↗</a><a href="https://www.youtube.com/watch?v=dwl5oBHsHlk">Video ↗</a></p></div>
     </li>
     <li class="talk-row">
@@ -68,15 +68,15 @@ kicker: Speaking
       <div class="talk-details"><p class="talk-meta">Lecture · RecSys course, UvA, 2024</p><h2>Learning from User Interaction: An Off-Policy Contextual Bandits Perspective</h2></div>
     </li>
     <li class="talk-row">
-      <div class="talk-thumb talk-thumb--slide talk-thumb--acid" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-rank"/></svg><img src="{{ '/images/talks/sigir.png' | relative_url }}" alt="" width="960" height="540"></div>
+      <div class="talk-thumb talk-thumb--acid" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-rank"/></svg><span>06 / ULTR</span></div>
       <div class="talk-details"><p class="talk-meta">Tutorial · SIGIR 2023</p><h2>Recent Advances in the Foundations and Applications of Unbiased Learning to Rank</h2><p class="talk-links"><a href="https://sites.google.com/view/sigir-2023-tutorial-ultr">Website ↗</a><a href="https://www.youtube.com/watch?v=dwl5oBHsHlk">Video, part 1 ↗</a><a href="https://www.youtube.com/watch?v=UOVEWbbP5do">Video, part 2 ↗</a></p></div>
     </li>
     <li class="talk-row">
-      <div class="talk-thumb talk-thumb--slide talk-thumb--coral" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-shield"/></svg><img src="{{ '/images/talks/sharechat.png' | relative_url }}" alt="" width="896" height="504"></div>
+      <div class="talk-thumb talk-thumb--coral" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-shield"/></svg><span>07 / SAFE</span></div>
       <div class="talk-details"><p class="talk-meta">Sep 2023 · Invited talk · ShareChat ML seminar series</p><h2>Safe Deployment for Counterfactual Learning to Rank with Exposure-Based Risk Minimization</h2><p class="talk-links"><a href="https://docs.google.com/presentation/d/e/2PACX-1vQ-IJ3hAGjFYJN2qy6HIw5nTOjBlCwfAd-NfR68oqjIl62BRoAsPcb2bVL7U4LvJhISR7fhxp2Squwx/pub?start=false&amp;loop=false&amp;delayms=60000">Slides ↗</a><a href="https://www.youtube.com/watch?v=xlsmhOtwFUc">Video ↗</a></p></div>
     </li>
     <li class="talk-row">
-      <div class="talk-thumb talk-thumb--slide talk-thumb--lavender" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-rank"/></svg><img src="{{ '/images/talks/fire.png' | relative_url }}" alt="" width="800" height="450"></div>
+      <div class="talk-thumb talk-thumb--lavender" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-rank"/></svg><span>08 / ULTR</span></div>
       <div class="talk-details"><p class="talk-meta">Tutorial · FIRE 2023</p><h2>Recent Advancements in Unbiased Learning to Rank</h2><p class="talk-links"><a href="https://sites.google.com/view/fire-2023-ultr-tutorial/home">Website ↗</a></p></div>
     </li>
     <li class="talk-row">
