@@ -102,7 +102,7 @@ ECNLP at ACL 2020 — Position paper.
 
 <span class="pub-title" data-topics="ranking">Session Length Prediction for Product Search on E-commerce Platform</span> <br>
 <b>Shashank Gupta</b>, Subhadeep Maji <br>
-SIGIR 2020 — Short paper ([paper](https://iiitaphyd-my.sharepoint.com/:b:/g/personal/shashank_gupta_alumni_iiit_ac_in/EXNmsfIV9MlGjSLdfpYrnmABpcHAhHjvwWC08WPLEmwnqQ?e=E0CLGF)).
+SIGIR 2020 — Short paper ([ACM DOI](https://doi.org/10.1145/3397271.3401219)).
 
 <h4 id="year-2018">2018</h4>
 
@@ -150,7 +150,7 @@ TAC 2017 ADR Track ([paper](https://drive.google.com/file/d/1XdZ3m9FI4MWVPrS5vhE
 
 <span class="pub-title" data-topics="language">Enhancing Categorization of Computer Science Research Papers using Knowledge Bases.</span> <br>
 <b>Shashank Gupta</b>, Priya Radhakrishnan, Manish Gupta, Vasudeva Varma <br>
-KG4IR: Workshop on Knowledge-Graphs for Text Analysis and Retrieval at SIGIR 2017 ([poster](https://drive.google.com/file/d/0B-7peEFiNjnUd0ltZU0tajFVOGc/view?usp=sharing), [slides](https://drive.google.com/open?id=0B-7peEFiNjnUM1hDOXhlbks1Ulk), [paper](https://drive.google.com/open?id=0B-7peEFiNjnUcFZzWjdWMXp6YkE)).
+KG4IR: Workshop on Knowledge-Graphs for Text Analysis and Retrieval at SIGIR 2017 ([poster](https://drive.google.com/file/d/0B-7peEFiNjnUd0ltZU0tajFVOGc/view?usp=sharing), [slides](https://drive.google.com/open?id=0B-7peEFiNjnUM1hDOXhlbks1Ulk), [paper](https://ceur-ws.org/Vol-1883/paper_4.pdf)).
 
 <span class="pub-title" data-topics="language">Simultaneous Inference of User Representations and Trust.</span> <br>
 <b>Shashank Gupta</b>, Pulkit Parikh, Manish Gupta, Vasudeva Varma <br>
@@ -167,15 +167,15 @@ WWW 2017 (poster track) ([slides](https://drive.google.com/open?id=0B-7peEFiNjnU
 
 <span class="pub-title" data-topics="language">Deep Neural Architectures for News Recommendation.</span> <br>
 Vaibhav Kumar, Dhruv Khattar, <b>Shashank Gupta</b>, Manish Gupta, Vasudeva Varma <br>
-Conference and Labs of the Evaluation Forum (CLEF) 2017 ([paper](https://drive.google.com/file/d/0B-7peEFiNjnUT1UzZDVNM0ZWRnc/view?usp=sharing)).
+Conference and Labs of the Evaluation Forum (CLEF) 2017 ([paper](https://ceur-ws.org/Vol-1866/paper_85.pdf)).
 
 <span class="pub-title" data-topics="language">Word Semantics based 3D Convolutional Neural Networks for News Recommendation.</span> <br>
 Vaibhav Kumar, Dhruv Khattar, <b>Shashank Gupta</b>, Vasudeva Varma <br>
-SERecSys at ICDM 2017 ([paper](https://drive.google.com/open?id=0B-7peEFiNjnUdk44YVpkdk5YSjg)).
+SERecSys at ICDM 2017 ([paper](https://vaibhav4595.github.io/files/Word_Semantics_3D_news.pdf)).
 
 <span class="pub-title" data-topics="language">User Profiling based Deep Neural Network for Temporal News Recommendation.</span> <br>
 Vaibhav Kumar, Dhruv Khattar, <b>Shashank Gupta</b>, Manish Gupta, Vasudeva Varma <br>
-SERecSys at ICDM 2017 ([paper](https://drive.google.com/open?id=0B-7peEFiNjnUNVpieUtVRzBJWUk)).
+SERecSys at ICDM 2017 ([paper](https://vaibhav4595.github.io/files/User_Profiling_based_temporal_news.pdf)).
 
 ### Theses
 

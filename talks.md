@@ -85,7 +85,7 @@ kicker: Speaking
     </li>
     <li class="talk-row">
       <div class="talk-thumb talk-thumb--acid" aria-hidden="true"><svg viewBox="0 0 140 84"><use href="#talk-orbit"/></svg><span>10 / VAE</span></div>
-      <div class="talk-details"><p class="talk-meta">Oral presentation · CONSEQUENCES at RecSys 2022</p><h2>VAE-IPS: Deep Generative Model for Unbiased Recommendation</h2><p class="talk-links"><a href="https://www.youtube.com/watch?v=N-nn1500Q-g">Video, starting at 2:49:20 ↗</a></p></div>
+      <div class="talk-details"><p class="talk-meta">Oral presentation · CONSEQUENCES at RecSys 2022</p><h2>VAE-IPS: Deep Generative Model for Unbiased Recommendation</h2><p class="talk-links"><a href="https://www.youtube.com/watch?v=N-nn1500Q-g&amp;t=10160s">Video, starting at 2:49:20 ↗</a></p></div>
     </li>
   </ol>
 </div>

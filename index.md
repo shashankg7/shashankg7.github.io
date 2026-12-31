@@ -95,7 +95,7 @@ During my PhD, I worked with Meta AI’s Modern Recommender Systems teams in Lon
 * <span class="upd-month">Jul</span> Invited talk at Nykaa on personalization and diffusion post-training. [Slides](https://docs.google.com/presentation/d/1_kA6kpCPpwe9Egr5Ai0CpCijx4SlQCKc9lu9BxkIwow/edit?usp=sharing).
 * <span class="upd-month">Jun</span> Our SIGIR 2026 paper on off-policy evaluation was featured in [Microsoft Research’s newsletter](https://www.linkedin.com/pulse/microsoft-build-plus-agentic-evaluation-repositories-gam7e/).
 * <span class="upd-month">Apr</span> Joined Microsoft AI’s Ads team in Bengaluru as a Senior Applied Scientist.
-* <span class="upd-month">Apr</span> Our short paper analyzing [β-IPS](https://arxiv.org/abs/2405.05736) was accepted at SIGIR 2026.
+* <span class="upd-month">Apr</span> Our short paper analyzing [β-IPS](https://arxiv.org/abs/2602.14914) was accepted at SIGIR 2026.
 
 <details class="updates-archive">
 <summary>
@@ -109,8 +109,8 @@ During my PhD, I worked with Meta AI’s Modern Recommender Systems teams in Lon
 
 * <span class="upd-month">Mar</span> Our [RL paper on diffusion fine-tuning](https://arxiv.org/abs/2503.00897) from my Meta AI internship was accepted at TMLR.
 * <span class="upd-month">Feb</span> My dissertation abstract appeared in the [December 2025 issue of SIGIR Forum](https://sigir.org/forum/issues/december-2025/).
-* <span class="upd-month">Jan</span> New analysis: [β-IPS](https://arxiv.org/abs/2405.05736) beats SNIPS in asymptotic mean squared error. [Preprint](https://drive.google.com/file/d/1frnnclT0VoX7xAC0OLlwfkpWeh-5KW52/view).
-* <span class="upd-month">Jan</span> Gave a virtual talk at eBay, San Jose, on RL for recommendation and diffusion post-training. [Slides](https://docs.google.com/presentation/d/1XY3wixdaH-Wk8K7kXllVxdqXgaNwlw-mgXwMbGdv0Y0/edit?usp=sharing).
+* <span class="upd-month">Jan</span> New analysis: β-IPS beats SNIPS in asymptotic mean squared error. [Preprint](https://arxiv.org/abs/2602.14914).
+* <span class="upd-month">Jan</span> Gave a virtual talk at eBay, San Jose, on RL for recommendation and diffusion post-training. [Slides](https://docs.google.com/presentation/d/1vEBxDjbNOnLzq2pt5K7U5YHfdyiAVxxM136KzX5_fm0/edit?usp=sharing).
 
 ## 2025
 
@@ -178,7 +178,7 @@ During my PhD, I worked with Meta AI’s Modern Recommender Systems teams in Lon
 * <span class="upd-month">Aug 2017</span> Our paper on semi-supervised adverse drug mention extraction was accepted at DTMBio@CIKM 2017.
 * <span class="upd-month">Jul 2017</span> Our paper on knowledge bases for text classification was accepted at KG4IR@SIGIR 2017.
 * <span class="upd-month">Jun 2017</span> Our neural-network paper on trust prediction was accepted at ASONAM 2017.
-* <span class="upd-month">May 2017</span> Our hate-speech detection work received media coverage in India. [Read more](https://www.iiit.ac.in/news/IRELspaperonHateSpeechDetectionvotedBestPosterPresentationatWWW2017Perth/).
+* <span class="upd-month">May 2017</span> Our hate-speech detection work received media coverage in India. [Read more](https://www.iiit.ac.in/hate-speech-detection-in-tweets-through-deep-learning/).
 * <span class="upd-month">Apr 2017</span> Won the Best Poster Award at WWW 2017 for our work on hate-speech detection.
 * <span class="upd-month">Feb 2017</span> Poster paper accepted at WWW 2017.
 * <span class="upd-month">Feb 2017</span> Workshop paper accepted at WWW 2017.
