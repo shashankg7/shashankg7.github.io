@@ -45,6 +45,7 @@
   if (!controls) return;
   const yearNav = document.querySelector('.publication-years');
   if (!yearNav) return;
+  const normalize = (value) => value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const entries = [];
   const years = [];
   let currentYear = null;
@@ -56,8 +57,17 @@
       years.push(currentYear);
     } else if (sibling.tagName === 'P' && currentYear) {
       sibling.classList.add('publication-entry');
-      const text = sibling.textContent.toLowerCase();
-      const entry = { element: sibling, text };
+      const title = sibling.querySelector('.pub-title');
+      const text = normalize(sibling.textContent + ' ' + currentYear.element.textContent);
+      const entry = { element: sibling, text, topics: (title?.dataset.topics || '').split(' ') };
+      sibling.querySelectorAll('a').forEach((link) => {
+        if (!link.textContent.includes('voice by elevenlabs.io')) return;
+        link.textContent = '1 min reel';
+        const credit = document.createElement('span');
+        credit.className = 'publication-credit';
+        credit.textContent = ' · voice by elevenlabs.io';
+        link.after(credit);
+      });
       entries.push(entry);
       currentYear.entries.push(entry);
     }
@@ -65,18 +75,14 @@
   }
   const search = controls.querySelector('input');
   const count = controls.querySelector('[role="status"]');
+  const featured = document.querySelector('.selected-research--compact');
   let topic = 'all';
-  const topics = {
-    ranking: /rank|search|retrieval/,
-    evaluation: /off-policy|control variate|counterfactual|baseline|a\/b testing/,
-    generative: /diffusion|generative/,
-    language: /text|tweet|social media|drug|hate speech|news|recommend/
-  };
   const update = () => {
-    const query = search.value.trim().toLowerCase();
+    const words = normalize(search.value).split(' ').filter(Boolean);
+    if (featured) featured.hidden = words.length > 0 || topic !== 'all';
     let visible = 0;
     entries.forEach((entry) => {
-      const match = entry.text.includes(query) && (topic === 'all' || topics[topic].test(entry.text));
+      const match = words.every((word) => entry.text.includes(word)) && (topic === 'all' || entry.topics.includes(topic));
       entry.element.hidden = !match;
       if (match) visible++;
     });

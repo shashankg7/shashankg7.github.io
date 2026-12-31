@@ -1,19 +1,32 @@
 ---
 layout: page
-title: Say hello
+title: Let’s talk.
 kicker: Contact
 permalink: /contact/
 ---
 
-<p class="page-deck">Questions about my research, a talk, or a collaboration? Send me a note.</p>
+<div class="contact-copy">
+  <p>Curious about a paper, planning a talk, or working on a related idea? I’d love to hear from you.</p>
+  <div class="email-line">
+    <a id="direct-email" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <button id="copy-email" type="button" hidden>Copy email</button>
+    <span class="copy-result" role="status"></span>
+  </div>
+  <nav aria-label="Profiles">
+    <a href="https://github.com/{{ site.github_username }}">GitHub ↗</a>
+    <a href="https://scholar.google.com/citations?user=UvTcU-IAAAAJ&amp;hl=en">Google Scholar ↗</a>
+    <a href="https://www.linkedin.com/in/shashank-gupta-7038a223/">LinkedIn ↗</a>
+  </nav>
+</div>
 
-<div class="py2">
+<div class="contact-note">
+  <h2>Send a note <span aria-hidden="true">✉</span></h2>
   <form action="https://getsimpleform.com/messages?form_api_token=9dcc80ad88cfda5d03e879feaa1eb5db" method="POST" class="form-stacked">
     <input type="hidden" name="redirect_to" value="{{ site.url }}/thankyou/" />
     <label for="contact-email">Email address</label>
     <input id="contact-email" type="email" name="email" class="field-light" placeholder="you@example.com" autocomplete="email" required>
     <label for="contact-message">Message</label>
-    <textarea id="contact-message" name="content" class="field-light" rows="6" placeholder="What would you like to say?" required></textarea>
+    <textarea id="contact-message" name="content" class="field-light" rows="4" placeholder="What would you like to say?" required></textarea>
     <input type="submit" class="button button-blue button-big mobile-block" value="Send message">
   </form>
 </div>

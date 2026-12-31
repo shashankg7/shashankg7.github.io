@@ -28,13 +28,13 @@
           <path stroke="white" fill="none" d="M-1 45Q18 54 40 32T65 16M26 54Q41 47 51 36"/>
           {% endcase %}
         </svg>
-        {{ topic }}<span aria-hidden="true">⠿</span>
+        <strong>{{ topic }}</strong><span aria-hidden="true">⠿</span>
       </button>
       {% endfor %}
     </div>
   </div>
   <div id="feed-help">Drag to rank · Tap to move up</div>
-  <span class="feed-status" role="status"></span>
+  <div class="feed-status" role="status" aria-atomic="true"></div>
   <svg class="feed-arrow" viewBox="0 0 92 72" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
     <path d="M4 66Q75 64 68 34C63 13 35 40 54 43Q80 48 86 5L71 18M86 5L90 24"/>
   </svg>

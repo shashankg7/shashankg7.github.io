@@ -19,8 +19,22 @@ permalink: /
 
 <section class="intro-section reveal-section" aria-labelledby="about-title">
   <div>
-    <div class="section-label">About</div>
     <h2 id="about-title">A little about me.</h2>
+    <svg class="bio-sketch" viewBox="0 0 250 146" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <g transform="rotate(-6 120 90)">
+        <path fill="var(--violet-soft)" d="M40 96h142v32H40q-19-16 0-32Z"/>
+        <path fill="var(--paper-bright)" d="M182 101H48q-11 10 0 22h134q-6-12 0-22Z"/>
+        <path d="M63 110h101m-88 6h39" stroke-width="1.4"/>
+        <path fill="var(--acid)" d="M61 65h132q21 14 1 30H61Z"/>
+        <path fill="var(--paper-bright)" d="M61 70h126q12 9 0 20H61q6-10 0-20Z"/>
+        <path fill="var(--coral)" d="M95 76v28l10-9 11 9V76Z"/>
+        <path fill="var(--violet)" d="M42 42h120v22H42q-15-10 0-22Z"/>
+        <path d="M56 53h56m28-4v8m8-8v8" stroke="white"/>
+        <path d="M137 20q-12 19-30 20h36q18-7 19-20ZM138 20h29" fill="var(--paper-bright)"/>
+      </g>
+      <path d="M212 14q0 22 18 22-18 0-18 22 0-22-18-22 18 0 18-22Z" fill="var(--acid)"/>
+      <path d="M30 28 17 17m25 7-3-14M20 39 6 37m205 62 14-9m-15 21 24 1"/>
+    </svg>
   </div>
   <div class="intro-copy" markdown="1">
 At Microsoft AI, I work on machine learning for ads. One question behind my research: did you click a result because it was the best match, or because it came first?
@@ -48,6 +62,10 @@ During my PhD, I worked with Meta AI’s Modern Recommender Systems teams in Lon
     <article class="trajectory-card trajectory-work" style="--row: 3" data-milestone="meta-lon" tabindex="0">
       <time>Aug—Dec 2023</time><h3>Meta AI · London</h3><p>Research Scientist Intern<br>Two-stage recommendation</p>
     </article>
+    <article class="trajectory-card trajectory-study" style="--row: 2 / span 2" data-milestone="uva" tabindex="0">
+      <time>Apr 2021—Oct 2025</time><h3>University of Amsterdam</h3><p>PhD · Information Retrieval<br>Ranking & reinforcement learning</p>
+      <a href="https://dare.uva.nl/search?identifier=669b7ddf-8c57-44c1-917d-9160ae14c04e">PhD thesis ↗</a>
+    </article>
     <article class="trajectory-card trajectory-work" style="--row: 4" data-milestone="flipkart" tabindex="0">
       <time>Jul 2018—Jan 2021</time><h3>Flipkart</h3><p>Data Scientist<br>Search ranking & query understanding</p>
     </article>
@@ -57,31 +75,38 @@ During my PhD, I worked with Meta AI’s Modern Recommender Systems teams in Lon
     <article class="trajectory-card trajectory-work" style="--row: 6" data-milestone="trddc" tabindex="0">
       <time>May—Jul 2017</time><h3>Tata Research Design and Development Center <small>(TRDDC)</small></h3><p>Research Intern<br>Adverse-drug reaction extraction</p>
     </article>
+    <article class="trajectory-card trajectory-study" style="--row: 6" data-milestone="iiit" tabindex="0">
+      <time>Jun 2015—Dec 2017</time><h3>IIIT Hyderabad</h3><p>MS by Research<br>Search & information extraction</p>
+      <a href="https://docs.google.com/presentation/d/e/2PACX-1vTN0FDiDJsy5cdVeAoZVj2ai2x-8zvDPbkR4JygE7XdCxBoDeIgr73vSHuhXRVeKh9jjiIvzwTXgBo4/pub?start=false&amp;loop=false&amp;delayms=60000">Thesis slides ↗</a>
+    </article>
 
     <canvas class="trajectory-canvas" aria-hidden="true"></canvas>
-
-    <article class="trajectory-card trajectory-study" style="--row: 1" data-milestone="uva" tabindex="0">
-      <time>Apr 2021—Oct 2025</time><h3>University of Amsterdam</h3><p>PhD · Information Retrieval<br>Ranking & reinforcement learning</p>
-    </article>
-    <article class="trajectory-card trajectory-study" style="--row: 2" data-milestone="iiit" tabindex="0">
-      <time>Jun 2015—Dec 2017</time><h3>IIIT Hyderabad</h3><p>MS by Research<br>Search & information extraction</p>
-    </article>
   </div>
 </section>
 
 <section class="updates-section reveal-section" aria-labelledby="updates-title" markdown="1">
 <div class="updates-heading">
   <h2 id="updates-title">Latest updates</h2>
-  <p>Research, talks, and milestones</p>
 </div>
 
 ## 2026
 
-* <span class="upd-month">Nov</span> New preprint on [sample-efficient online A/B testing](https://drive.google.com/file/d/1eJ2ryVAgUjBu9RtdL2onQlON2V4DEZfM/view?usp=sharing) ([interactive slides]({{ '/slides/var-opt-ab/' | relative_url }}), [explainer video]({{ '/videos/var-opt-ab-explainer.mp4' | relative_url }}), [1 min reel, voice by elevenlabs.io]({{ '/videos/var-opt-ab-reel.mp4' | relative_url }})).
-* <span class="upd-month">Jul</span> Invited to give a talk at Nykaa on reinforcement learning for search and recommendation. [Slides](https://docs.google.com/presentation/d/1_kA6kpCPpwe9Egr5Ai0CpCijx4SlQCKc9lu9BxkIwow/edit?usp=sharing).
+* <span class="upd-month">Nov</span> New preprint: Sample-efficient online A/B testing. <span class="news-links">[Paper](https://drive.google.com/file/d/1eJ2ryVAgUjBu9RtdL2onQlON2V4DEZfM/view?usp=sharing) [Slides]({{ '/slides/var-opt-ab/' | relative_url }}) [Video]({{ '/videos/var-opt-ab-explainer.mp4' | relative_url }}) [1 min reel]({{ '/videos/var-opt-ab-reel.mp4' | relative_url }}) <small>Voice by elevenlabs.io</small></span>
+* <span class="upd-month">Jul</span> Invited talk at Nykaa on personalization and diffusion post-training. [Slides](https://docs.google.com/presentation/d/1_kA6kpCPpwe9Egr5Ai0CpCijx4SlQCKc9lu9BxkIwow/edit?usp=sharing).
 * <span class="upd-month">Jun</span> Our SIGIR 2026 paper on off-policy evaluation was featured in [Microsoft Research’s newsletter](https://www.linkedin.com/pulse/microsoft-build-plus-agentic-evaluation-repositories-gam7e/).
 * <span class="upd-month">Apr</span> Joined Microsoft AI’s Ads team in Bengaluru as a Senior Applied Scientist.
 * <span class="upd-month">Apr</span> Our short paper analyzing [β-IPS](https://arxiv.org/abs/2405.05736) was accepted at SIGIR 2026.
+
+<details class="updates-archive">
+<summary>
+  <span class="archive-label">View all updates</span>
+  <span class="archive-years">2017—2026</span>
+  <span class="archive-toggle" aria-hidden="true"></span>
+</summary>
+<div class="archive-content" markdown="1">
+
+## 2026 (continued)
+
 * <span class="upd-month">Mar</span> Our [RL paper on diffusion fine-tuning](https://arxiv.org/abs/2503.00897) from my Meta AI internship was accepted at TMLR.
 * <span class="upd-month">Feb</span> My dissertation abstract appeared in the [December 2025 issue of SIGIR Forum](https://sigir.org/forum/issues/december-2025/).
 * <span class="upd-month">Jan</span> New analysis: [β-IPS](https://arxiv.org/abs/2405.05736) beats SNIPS in asymptotic mean squared error. [Preprint](https://drive.google.com/file/d/1frnnclT0VoX7xAC0OLlwfkpWeh-5KW52/view).
@@ -93,14 +118,6 @@ During my PhD, I worked with Meta AI’s Modern Recommender Systems teams in Lon
 * <span class="upd-month">Aug</span> Invited to speak at LossFunk, Bengaluru, on RL for recommendation and diffusion models. [Slides](https://docs.google.com/presentation/d/e/2PACX-1vS1s3vKbbAEamG1eUWtAURsjA0uOEF5MlcGgJzooUihP8hRb_ynr5FdFYgBY-SIwVFvp1KwXMCiEKQ8/pub?start=false&loop=false&delayms=30000&slide=id.g31e97ef7f1d_0_0).
 * <span class="upd-month">Jun</span> Our [two-stage counterfactual learning-to-rank paper](https://arxiv.org/pdf/2506.20854) from my Meta internship was accepted at ICTIR 2025.
 * <span class="upd-month">Mar</span> New [preprint on RL for diffusion fine-tuning](https://drive.google.com/file/d/1FGZnhcmSdoEDJrR8X6hU7iS-zJXS5sdK/view?usp=sharing), from my Meta AI internship in New York.
-
-<details class="updates-archive">
-<summary>
-  <span class="archive-label">Earlier updates</span>
-  <span class="archive-years">2017—2024</span>
-  <span class="archive-toggle" aria-hidden="true"></span>
-</summary>
-<div class="archive-content" markdown="1">
 
 ## 2024
 

@@ -59,12 +59,27 @@
 .feed-item::before { content: counter(rank, decimal-leading-zero); font-size: .8em; }
 .feed-item svg { width: 23%; border: 1.5px solid; }
 .feed-item span { margin-left: auto; font-size: 1.35rem; }
+@media (pointer: coarse) {
+  .feed-item { touch-action: pan-y; }
+  .feed-item span { touch-action: none; padding: .6rem; margin-block: -.6rem; margin-right: -.6rem; }
+}
 .feed-item:first-child { background: var(--acid); }
 .feed-item:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
 .feed-item.dragging { cursor: grabbing; z-index: 2; transform: translateY(var(--lift)) rotate(-4deg); transition: none; }
 #feed-help { text-align: center; margin-top: 2.35rem; font-size: clamp(.72rem,1vw,.88rem); transform: rotate(-3deg); }
 .feed-arrow { position: absolute; width: 18%; right: -3%; bottom: 0; }
-.feed-status { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden; }
+.feed-status {
+  position: absolute;
+  top: 100%;
+  left: 3%;
+  width: 94%;
+  margin-top: .65rem;
+  text-align: center;
+  font: 600 .9rem/1.35 var(--sans);
+  color: var(--periwinkle-deep);
+}
+.feed-demo:has(.feed-status:not(:empty)) #feed-help { visibility: hidden; }
+.feed-status:not(:empty) { top: calc(100% - 1.4rem); }
 .retro-demo .hero-actions a:active { transform: translate(4px,4px); box-shadow: none; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .feed-demo {

@@ -7,13 +7,25 @@
   if (feed) {
     const cards = Array.from(feed.children);
     const status = document.querySelector('.feed-status');
-    let drag;
+    let drag, feedbackTimer;
+    function feedback(message) {
+      clearTimeout(feedbackTimer);
+      status.textContent = message;
+      feedbackTimer = setTimeout(() => { status.textContent = ''; }, 6000);
+    }
     function reorder(card, target) {
+      const from = Array.from(feed.children).indexOf(card);
+      const topic = card.querySelector('strong').textContent;
+      if (from === target) {
+        if (from === 0) feedback(topic + ' is already first. Try moving another topic up.');
+        return;
+      }
       const before = cards.map(item => item.offsetTop);
       const others = Array.from(feed.children).filter(item => item !== card);
       feed.insertBefore(card, others[target] || null);
       card.focus({preventScroll: true});
-      status.textContent = card.childNodes[2].textContent.trim() + ' ranked ' + (target + 1) + ' of ' + cards.length;
+      feedback(topic + ': #' + (from + 1) + ' → #' + (target + 1) +
+        (target < from ? '. Will more people see it now?' : '. Will fewer people see it now?'));
       if (!still) cards.forEach((item, i) => {
         const delta = before[i] - item.offsetTop;
         if (delta) item.animate([{translate:'0 ' + delta + 'px'}, {translate:'0 0'}], {duration:240, easing:'ease-out'});
@@ -27,7 +39,7 @@
         reorder(card, Math.max(0, Math.min(cards.length - 1, index() + (event.key === 'ArrowUp' ? -1 : 1))));
       });
       card.addEventListener('click', event => {
-        if (!event.detail) reorder(card, (index() + cards.length - 1) % cards.length);
+        if (!event.detail) reorder(card, Math.max(0, index() - 1));
       });
       card.addEventListener('pointerdown', event => {
         if (event.button !== 0 || drag) return;
@@ -47,7 +59,7 @@
       card.addEventListener('pointerup', event => {
         if (!drag || drag.id !== event.pointerId) return;
         const distance = event.clientY - drag.y;
-        const target = Math.abs(distance) < 6 ? (index() + cards.length - 1) % cards.length :
+        const target = Math.abs(distance) < 6 ? Math.max(0, index() - 1) :
           Array.from(feed.children).reduce((rank, item, i) => {
             if (item === card) return rank;
             const box = item.getBoundingClientRect();
@@ -100,6 +112,23 @@
       demo.style.removeProperty('--feed-motion');
       demo.style.removeProperty('--feed-x');
       demo.style.removeProperty('--feed-y');
+    });
+  }
+
+  const copyEmail = document.getElementById('copy-email');
+  if (copyEmail && navigator.clipboard) {
+    const result = document.querySelector('.copy-result');
+    let clearResult;
+    copyEmail.hidden = false;
+    copyEmail.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('direct-email').textContent);
+        result.textContent = 'Copied!';
+      } catch {
+        result.textContent = 'Select the address to copy it manually.';
+      }
+      clearTimeout(clearResult);
+      clearResult = setTimeout(() => { result.textContent = ''; }, 3500);
     });
   }
 
@@ -291,7 +320,10 @@
     }
 
     let velocity = 0, previousTime;
+    const narrowTimeline = window.matchMedia('(max-width: 44rem)');
+    let frameId;
     function drawThreads(time) {
+      if (narrowTimeline.matches) return;
       const dt = Math.min((time - previousTime) / 1000 || 0, .032);
       previousTime = time;
       const follow = 1 - Math.exp(-10 * dt);
@@ -310,7 +342,7 @@
       var studyEnd = studyPoints.length ?
         Math.max.apply(null, studyPoints.map(function (point) { return point.y; })) + 72 : undefined;
       drawTrack(studyPoints, 'rgba(255, 107, 74, 1)', studyX, studyEnd);
-      if (!reduceThreadMotion) window.requestAnimationFrame(drawThreads);
+      if (!reduceThreadMotion) frameId = window.requestAnimationFrame(drawThreads);
     }
 
     document.documentElement.classList.add('has-trajectory');
@@ -340,9 +372,23 @@
       card.addEventListener('blur', deactivate);
     });
 
-    window.addEventListener('resize', resizeThread);
-    resizeThread();
-    if (!reduceThreadMotion) window.requestAnimationFrame(drawThreads);
+    // On phones the timeline is a static rail. Only animate a visible desktop map.
+    let visible = true;
+    function refreshTimeline() {
+      window.cancelAnimationFrame(frameId);
+      if (!visible || narrowTimeline.matches) return;
+      resizeThread();
+      if (!reduceThreadMotion) frameId = window.requestAnimationFrame(drawThreads);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        refreshTimeline();
+      }).observe(trajectory);
+    }
+    window.addEventListener('resize', refreshTimeline);
+    document.fonts.ready.then(refreshTimeline);
+    refreshTimeline();
   }
 
   var editorialPage = document.querySelector('.publications-page, .talks-page');
