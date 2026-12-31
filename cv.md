@@ -1,14 +1,7 @@
 ---
-layout: page
+layout: redirect
+title: Shashank Gupta’s CV
 permalink: /cv/
-title: Curriculum Vitae
+target: /resume-final.pdf
+sitemap: false
 ---
-
-
-
-
-
-### Activities
-
-
-### Other

@@ -51,8 +51,6 @@ markdown:     kramdown
 redcarpet:
   extensions: ['smart', 'tables', 'with_toc_data']
 permalink:    pretty
-paginate:     10
-paginate_path: "/blog/page:num/"
 sass:
   compressed: true
 gems:
